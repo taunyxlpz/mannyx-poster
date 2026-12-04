@@ -1,0 +1,340 @@
+{
+ "files": [
+  {
+   "name": "404.html",
+   "type": "text/html",
+   "path": "/404",
+   "bytes": 104759
+  },
+  {
+   "name": "OFL-JetBrainsMono.txt",
+   "type": "text/plain",
+   "path": "/OFL-JetBrainsMono.txt",
+   "bytes": 4547
+  },
+  {
+   "name": "OFL-Montserrat.txt",
+   "type": "text/plain",
+   "path": "/OFL-Montserrat.txt",
+   "bytes": 4532
+  },
+  {
+   "name": "_headers",
+   "type": "text/plain",
+   "path": null,
+   "bytes": 352
+  },
+  {
+   "name": "auction-car.html",
+   "type": "text/html",
+   "path": "/auction-car",
+   "bytes": 108931
+  },
+  {
+   "name": "band.webp",
+   "type": "image/webp",
+   "path": "/band.webp",
+   "bytes": 35542
+  },
+  {
+   "name": "brands.html",
+   "type": "text/html",
+   "path": "/brands",
+   "bytes": 110223
+  },
+  {
+   "name": "crew.html",
+   "type": "text/html",
+   "path": "/crew",
+   "bytes": 111110
+  },
+  {
+   "name": "episodes.html",
+   "type": "text/html",
+   "path": "/episodes",
+   "bytes": 112941
+  },
+  {
+   "name": "icon.png",
+   "type": "image/png",
+   "path": "/icon.png",
+   "bytes": 44063
+  },
+  {
+   "name": "index.html",
+   "type": "text/html",
+   "path": "/",
+   "bytes": 193756
+  },
+  {
+   "name": "jetbrains-mono-cyrillic-ext-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/jetbrains-mono-cyrillic-ext-wght-normal.woff2",
+   "bytes": 2048
+  },
+  {
+   "name": "jetbrains-mono-cyrillic-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/jetbrains-mono-cyrillic-wght-normal.woff2",
+   "bytes": 12128
+  },
+  {
+   "name": "jetbrains-mono-greek-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/jetbrains-mono-greek-wght-normal.woff2",
+   "bytes": 9024
+  },
+  {
+   "name": "jetbrains-mono-latin-ext-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/jetbrains-mono-latin-ext-wght-normal.woff2",
+   "bytes": 15216
+  },
+  {
+   "name": "jetbrains-mono-latin-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/jetbrains-mono-latin-wght-normal.woff2",
+   "bytes": 40424
+  },
+  {
+   "name": "jetbrains-mono-vietnamese-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/jetbrains-mono-vietnamese-wght-normal.woff2",
+   "bytes": 7524
+  },
+  {
+   "name": "logo.png",
+   "type": "image/png",
+   "path": "/logo.png",
+   "bytes": 43052
+  },
+  {
+   "name": "manny-x.webp",
+   "type": "image/webp",
+   "path": "/manny-x.webp",
+   "bytes": 23796
+  },
+  {
+   "name": "media-kit.pdf",
+   "type": "application/pdf",
+   "path": "/media-kit.pdf",
+   "bytes": 1636406
+  },
+  {
+   "name": "montserrat-cyrillic-ext-wght-italic.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-cyrillic-ext-wght-italic.woff2",
+   "bytes": 26964
+  },
+  {
+   "name": "montserrat-cyrillic-ext-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-cyrillic-ext-wght-normal.woff2",
+   "bytes": 26388
+  },
+  {
+   "name": "montserrat-cyrillic-wght-italic.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-cyrillic-wght-italic.woff2",
+   "bytes": 24556
+  },
+  {
+   "name": "montserrat-cyrillic-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-cyrillic-wght-normal.woff2",
+   "bytes": 23848
+  },
+  {
+   "name": "montserrat-latin-ext-wght-italic.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-latin-ext-wght-italic.woff2",
+   "bytes": 74912
+  },
+  {
+   "name": "montserrat-latin-ext-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-latin-ext-wght-normal.woff2",
+   "bytes": 70708
+  },
+  {
+   "name": "montserrat-latin-wght-italic.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-latin-wght-italic.woff2",
+   "bytes": 39652
+  },
+  {
+   "name": "montserrat-latin-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-latin-wght-normal.woff2",
+   "bytes": 37976
+  },
+  {
+   "name": "montserrat-vietnamese-wght-italic.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-vietnamese-wght-italic.woff2",
+   "bytes": 13920
+  },
+  {
+   "name": "montserrat-vietnamese-wght-normal.woff2",
+   "type": "font/woff2",
+   "path": "/montserrat-vietnamese-wght-normal.woff2",
+   "bytes": 12948
+  },
+  {
+   "name": "og.jpg",
+   "type": "image/jpeg",
+   "path": "/og.jpg",
+   "bytes": 58133
+  },
+  {
+   "name": "privacy.html",
+   "type": "text/html",
+   "path": "/privacy",
+   "bytes": 111160
+  },
+  {
+   "name": "projects.html",
+   "type": "text/html",
+   "path": "/projects",
+   "bytes": 117089
+  },
+  {
+   "name": "robots.txt",
+   "type": "text/plain",
+   "path": "/robots.txt",
+   "bytes": 91
+  },
+  {
+   "name": "sea-ray-dock-600.avif",
+   "type": "image/avif",
+   "path": "/sea-ray-dock-600.avif",
+   "bytes": 26824
+  },
+  {
+   "name": "sea-ray-dock-600.webp",
+   "type": "image/webp",
+   "path": "/sea-ray-dock-600.webp",
+   "bytes": 44274
+  },
+  {
+   "name": "sea-ray-dock-800.avif",
+   "type": "image/avif",
+   "path": "/sea-ray-dock-800.avif",
+   "bytes": 42818
+  },
+  {
+   "name": "sea-ray-dock.avif",
+   "type": "image/avif",
+   "path": "/sea-ray-dock.avif",
+   "bytes": 56066
+  },
+  {
+   "name": "sea-ray-dock.webp",
+   "type": "image/webp",
+   "path": "/sea-ray-dock.webp",
+   "bytes": 84948
+  },
+  {
+   "name": "sea-ray.html",
+   "type": "text/html",
+   "path": "/sea-ray",
+   "bytes": 116717
+  },
+  {
+   "name": "shop.html",
+   "type": "text/html",
+   "path": "/shop",
+   "bytes": 152226
+  },
+  {
+   "name": "sitemap.xml",
+   "type": "application/xml",
+   "path": "/sitemap.xml",
+   "bytes": 1029
+  },
+  {
+   "name": "sr-1100-142f08-600.avif",
+   "type": "image/avif",
+   "path": "/sr-1100-142f08-600.avif",
+   "bytes": 27206
+  },
+  {
+   "name": "sr-1100-142f08-600.webp",
+   "type": "image/webp",
+   "path": "/sr-1100-142f08-600.webp",
+   "bytes": 43746
+  },
+  {
+   "name": "sr-1100-142f08-800.avif",
+   "type": "image/avif",
+   "path": "/sr-1100-142f08-800.avif",
+   "bytes": 43732
+  },
+  {
+   "name": "sr-1100-142f08-800.webp",
+   "type": "image/webp",
+   "path": "/sr-1100-142f08-800.webp",
+   "bytes": 61730
+  },
+  {
+   "name": "sr-1100-142f08.avif",
+   "type": "image/avif",
+   "path": "/sr-1100-142f08.avif",
+   "bytes": 78207
+  },
+  {
+   "name": "sr-1100-142f08.webp",
+   "type": "image/webp",
+   "path": "/sr-1100-142f08.webp",
+   "bytes": 105710
+  },
+  {
+   "name": "sr-900-fbd821-600.avif",
+   "type": "image/avif",
+   "path": "/sr-900-fbd821-600.avif",
+   "bytes": 24345
+  },
+  {
+   "name": "sr-900-fbd821-600.webp",
+   "type": "image/webp",
+   "path": "/sr-900-fbd821-600.webp",
+   "bytes": 36920
+  },
+  {
+   "name": "sr-900-fbd821-800.avif",
+   "type": "image/avif",
+   "path": "/sr-900-fbd821-800.avif",
+   "bytes": 37773
+  },
+  {
+   "name": "sr-900-fbd821-800.webp",
+   "type": "image/webp",
+   "path": "/sr-900-fbd821-800.webp",
+   "bytes": 46802
+  },
+  {
+   "name": "sr-900-fbd821.avif",
+   "type": "image/avif",
+   "path": "/sr-900-fbd821.avif",
+   "bytes": 46848
+  },
+  {
+   "name": "sr-900-fbd821.webp",
+   "type": "image/webp",
+   "path": "/sr-900-fbd821.webp",
+   "bytes": 57506
+  },
+  {
+   "name": "terms.html",
+   "type": "text/html",
+   "path": "/terms",
+   "bytes": 108276
+  },
+  {
+   "name": "watch.html",
+   "type": "text/html",
+   "path": "/watch",
+   "bytes": 118545
+  }
+ ]
+}

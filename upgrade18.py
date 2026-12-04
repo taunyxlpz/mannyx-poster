@@ -168,9 +168,9 @@ ORDER = ['hero','ticker',
          'series','adventures',                     # 4 next adventures
          'reels','band','music','travel','channels',# 5 audiovisual & experiences
          'crew','vote','about',                     # 6 X Crew community
-         'promo','shop',                            # 7 brands & store
+         'shop',                                    # 7 brands & store
          'gear','toolkit','guide',                  # 8 gear & recommendations
-         'local','work',                            # 9 partners & collaborators
+         'promo','local','work',                    # 9 partners & collaborators (promo slides are mostly affiliate)
          'newsletter']                              # 10 newsletter & social
 assert sorted(ORDER) == sorted(by), (set(ORDER) ^ set(by))
 body = '\n\n'.join(by[k] for k in ORDER)

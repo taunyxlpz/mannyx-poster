@@ -31,7 +31,7 @@ ul{{margin:.04in 0;padding-left:.18in}}li{{font-size:10pt;line-height:1.45;color
       <div class="k">Media kit · December 2026</div>
       <h1>Manny <b>X</b></h1>
       <div class="tag">Real life. No limits.</div>
-      <p style="margin-top:.16in">Dominican creator based in New Jersey / New York. Real projects, real problems and real results: a 1997 boat that won't start, auction cars, DJ and A/V work behind the shows, and building his own brands. In Spanish and English.</p>
+      <p style="margin-top:.16in">Content creator, music producer, entrepreneur and audiovisual professional, Dominican, based in New Jersey / New York. Real projects, real problems and real results: a 1997 boat that won't start, auction cars, music production and audiovisual work behind the shows, and building his own brands. In Spanish and English.</p>
       <p><span class="red">ES ·</span> Creador dominicano en New Jersey / Nueva York. Proyectos reales, problemas reales y resultados reales, en español e inglés.</p>
     </div>
     <img class="av" src="{AV}" alt="">
@@ -53,7 +53,7 @@ ul{{margin:.04in 0;padding-left:.18in}}li{{font-size:10pt;line-height:1.45;color
   <div class="sec"><div class="k">Content</div><h2>What the channel is about</h2>
   <div class="grid3">
     <div class="box"><b>Projects</b><p>The '97 Sea Ray comeback, an auction car to fix, real costs and mistakes.</p></div>
-    <div class="box"><b>Behind the show</b><p>DJ and A/V work in New York clubs and events, from setup to 4 AM.</p></div>
+    <div class="box"><b>Behind the show</b><p>Audiovisual production and music in New York clubs and events, from setup to 4 AM.</p></div>
     <div class="box"><b>Adventures &amp; business</b><p>Boating, fishing, road trips, and building the VANTIDE and VULPAW brands.</p></div>
   </div></div>
 

@@ -22,6 +22,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(7,7,7,.88);backdrop-filte
 header .wrap{display:flex;align-items:center;gap:1rem;height:64px}
 .logo{font:900 1.3rem/1 var(--display);text-decoration:none}.logo b{color:var(--brand);font-style:italic}
 .back{margin-left:auto;font-weight:600;font-size:.9rem;color:#cfcfcf;text-decoration:none}
+.langsel{background:#0d0d0d;color:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;font:600 .85rem var(--body)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:#cfcfcf;font:700 .78rem var(--body);padding:.45rem .7rem;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--brand);color:#fff}
@@ -63,6 +64,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.7rem .6
 td.empty{color:var(--muted);font-style:italic}
 .gallery{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.gallery img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block}
 footer{padding:40px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:20px}
+html.translated-rtl main,html.translated-rtl footer{direction:rtl;text-align:right}
+#gt-el,.goog-te-banner-frame{display:none}body{top:0!important}
 @media (max-width:860px){.hero,.two,.gallery{grid-template-columns:1fr}.track,.facts{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.eps{grid-template-columns:1fr}}
 </style>
@@ -71,7 +74,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px sol
 <header><div class="wrap">
   <a class="logo" href="/">Manny <b>X</b></a>
   <a class="back" href="/#projects"><span data-en="">← All projects</span><span data-es="">← Todos los proyectos</span></a>
-  <div class="lang" role="group" aria-label="Language"><button id="b-en" type="button">EN</button><button id="b-es" type="button">ES</button></div>
+  <select id="langsel" class="langsel notranslate" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option></select>
 </div></header>
 
 <main class="wrap">
@@ -169,11 +172,17 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px sol
 
 <footer><div class="wrap">Manny X · <span data-en="">Real life. No limits.</span><span data-es="">Vida real. Sin límites.</span> · <a href="/">mannyxgoat.com</a></div></footer>
 
+<div id="gt-el" aria-hidden="true"></div>
 <script>
-(function(){var r=document.documentElement,b={en:document.getElementById('b-en'),es:document.getElementById('b-es')};
-function set(l){r.classList.remove('lang-en','lang-es');r.classList.add('lang-'+l);r.lang=l;b.en.setAttribute('aria-pressed',l==='en');b.es.setAttribute('aria-pressed',l==='es');try{localStorage.setItem('mx-lang',l)}catch(e){}}
-var s='en';try{s=localStorage.getItem('mx-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
-set(s==='es'?'es':'en');b.en.onclick=function(){set('en')};b.es.onclick=function(){set('es')};})();
+(function(){var r=document.documentElement,sel=document.getElementById('langsel');
+var ck=(document.cookie.match(/googtrans=\/[a-z-]+\/([A-Za-z-]+)/)||[])[1];
+function cls(l){r.classList.remove('lang-en','lang-es');r.classList.add('lang-'+l);r.lang=l;}
+function setCookie(v){var h=location.hostname,b=h.split('.').slice(-2).join('.'),exp=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';[h,'.'+b,''].forEach(function(d){document.cookie='googtrans='+(v||'')+';path=/'+(d?';domain='+d:'')+exp});}
+var st='en';try{st=localStorage.getItem('mx-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
+if(ck&&ck!=='en'&&ck!=='es'){cls('en');sel.value=ck;window.gtInit=function(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gt-el')};var g=document.createElement('script');g.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.body.appendChild(g);}
+else{var l=st==='es'?'es':'en';cls(l);sel.value=l;}
+sel.addEventListener('change',function(){var v=sel.value;if(v==='en'||v==='es'){try{localStorage.setItem('mx-lang',v)}catch(e){};if(ck){setCookie('');location.reload();return;}cls(v);return;}try{localStorage.setItem('mx-lang','en')}catch(e){};setCookie('/en/'+v);location.reload();});
+})();
 </script>
 </body>
 </html>

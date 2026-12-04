@@ -811,7 +811,7 @@ body{top:0!important}
     if(cookieLang){setCookie('');try{localStorage.setItem('mx-lang',l)}catch(e){};location.reload();} else sel.value=l;
   }));
   if(cookieLang && cookieLang!=='en' && cookieLang!=='es'){
-    document.getElementById('btn-en').click();
+    root.classList.remove('lang-es'); root.classList.add('lang-en'); root.lang='en';
     window.gtInit=function(){ new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gt-el'); };
     const s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=gtInit'; document.body.appendChild(s);
   }

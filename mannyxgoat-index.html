@@ -390,6 +390,39 @@ body{top:0!important}
 @media (max-width:900px){.chans{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.chans{grid-template-columns:1fr}.join{grid-template-columns:1fr!important}}
 </style>
+<style>
+/* ===== upgrade 4: live tides + store ===== */
+.tide{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:var(--s3);margin-top:var(--s4)}
+.tide .ctrl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0 1rem}
+.tide select,.tide input{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--ink);color:var(--fg);font:500 .95rem var(--body);padding:.4rem .7rem;color-scheme:dark}
+.tide .fig{position:relative;height:260px}
+.tide svg{position:absolute;inset:0;width:100%;height:100%}
+.tide .hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.tide .hl div{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.tide .hl b{display:block;font:800 1.1rem/1.2 var(--display)}
+.tide .hl span{font:500 .72rem/1 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.tide .now{font:500 .85rem var(--mono);color:var(--brand)}
+.tide .src{color:var(--muted);font-size:.8rem;margin-top:.6rem}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s3);flex-wrap:wrap}
+.soon{display:inline-flex;align-items:center;gap:.5rem;font:700 .8rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--brand);border-radius:999px;padding:.55rem .9rem;box-shadow:0 0 24px -6px var(--glow)}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:var(--s3) 0}
+.cats button{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:600 .9rem var(--body);padding:.5rem 1rem;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--brand);border-color:var(--brand)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.prod{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.prod .art{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(227,18,11,.28),transparent 65%),#0c0c0c;border-bottom:1px solid var(--line)}
+.prod .art svg{width:46%;height:auto;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.prod .art svg .r{stroke:var(--brand)}
+.prod .body{padding:var(--s2) var(--s2) var(--s3);display:flex;flex-direction:column;gap:.35rem;flex:1}
+.prod .cat{font:500 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.prod h3{font-size:1.05rem}
+.prod p{color:var(--muted);font-size:.9rem}
+.prod .tag{margin-top:auto;padding-top:.5rem;font:600 .82rem var(--mono);color:var(--muted)}
+.notify{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:var(--s4);border:1px dashed var(--line);border-radius:18px;padding:var(--s3)}
+.notify p{flex:1 1 280px}
+@media (max-width:900px){.products{grid-template-columns:1fr 1fr}.tide .hl{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.products{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -404,6 +437,7 @@ body{top:0!important}
       <a href="https://mannyxgoat.com/#gear"><span data-en="">Gear</span><span data-es="">Equipo</span></a>
       <a href="https://mannyxgoat.com/#music"><span data-en="">Music</span><span data-es="">Música</span></a>
       <a href="#toolkit"><span data-en="">Toolkit</span><span data-es="">Kit</span></a>
+      <a href="#shop"><span data-en="">Shop</span><span data-es="">Tienda</span></a>
       <a href="#channels"><span data-en="">Channels</span><span data-es="">Canales</span></a>
       <a href="#crew">Crew</a>
       <a href="https://mannyxgoat.com/#work"><span data-en="">Work with me</span><span data-es="">Colabora</span></a>
@@ -639,6 +673,21 @@ body{top:0!important}
         </div>
       </div>
 
+      
+      <div class="tide" id="tide">
+        <div class="shop-head"><div><div class="label"><span class="live-dot" aria-hidden="true"></span><span data-en="">Live from NOAA</span><span data-es="">En vivo desde NOAA</span></div>
+        <h3 style="font-size:clamp(1.4rem,3vw,1.9rem);margin-top:.4rem"><span data-en="">Tide chart</span><span data-es="">Gráfica de mareas</span></h3></div>
+        <span class="now" id="tdNow"></span></div>
+        <div class="ctrl">
+          <select id="tdSt" aria-label="Station"><option value="8531680">Sandy Hook, NJ</option><option value="8531592">Keansburg · Raritan Bay, NJ</option><option value="8519483">Bergen Point, NY/NJ</option><option value="8518750">The Battery, NYC</option><option value="8516945">Kings Point, NY</option><option value="8510560">Montauk, NY</option><option value="8534720">Atlantic City, NJ</option><option value="8536110">Cape May, NJ</option></select>
+          <input type="date" id="tdDay" aria-label="Date">
+          <button class="btn" type="button" id="tdToday" style="padding:.5rem 1rem"><span data-en="">Today</span><span data-es="">Hoy</span></button>
+        </div>
+        <div class="fig"><svg id="tdSvg" role="img" aria-label="Predicted tide height over the day"></svg></div>
+        <div class="hl" id="tdHL"></div>
+        <p class="src"><span data-en="">Predicted heights in feet above MLLW, local time. Source: NOAA CO-OPS. Always check conditions before you go out.</span><span data-es="">Alturas previstas en pies sobre MLLW, hora local. Fuente: NOAA CO-OPS. Revisa siempre las condiciones antes de salir.</span></p>
+      </div>
+
       <div class="poll" id="poll" style="margin-top:var(--s5)">
         <div class="label"><span data-en="">You decide</span><span data-es="">Tú decides</span></div>
         <h3 style="font-size:clamp(1.5rem,3vw,2rem);margin-top:.4rem"><span data-en="">What should the next episode be?</span><span data-es="">¿Qué quieres en el próximo episodio?</span></h3>
@@ -652,6 +701,24 @@ body{top:0!important}
     </div>
   </section>
 
+
+
+  <section id="shop" style="padding-top:0">
+    <div class="wrap">
+      <div class="shop-head">
+        <div><div class="label"><span data-en="">Manny X Store</span><span data-es="">Tienda Manny X</span></div><h2><span data-en="">Gear for the boat, the booth and Max</span><span data-es="">Para el bote, la cabina y Max</span></h2></div>
+        <span class="soon"><span class="live-dot" aria-hidden="true" style="background:#fff"></span><span data-en="">Coming soon</span><span data-es="">Muy pronto</span></span>
+      </div>
+      <p style="margin-top:var(--s2);color:var(--muted)"><span data-en="">I'm picking every product myself and testing it on my own boat, booth and dog before it goes on sale. Here's the first line-up.</span><span data-es="">Estoy escogiendo cada producto yo mismo y probándolo en mi bote, mi cabina y con mi perro antes de venderlo. Esta es la primera tanda.</span></p>
+      <div class="cats" role="group" aria-label="Category"><button type="button" data-c="all" aria-pressed="true"><span data-en="">All</span><span data-es="">Todo</span></button><button type="button" data-c="merch" aria-pressed="false"><span data-en="">Manny X merch</span><span data-es="">Merch Manny X</span></button><button type="button" data-c="max" aria-pressed="false"><span data-en="">Max's corner</span><span data-es="">Lo de Max</span></button><button type="button" data-c="boat" aria-pressed="false"><span data-en="">Boat</span><span data-es="">Bote</span></button><button type="button" data-c="dj" aria-pressed="false"><span data-en="">DJ</span><span data-es="">DJ</span></button></div>
+      <div class="products" id="products"><article class="prod reveal" data-cat="merch"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40c0-12 9-22 22-22s22 10 22 22"/><path d="M8 40h44l6 4H8z" class="r"/><path d="M30 18v-3"/></svg></div><div class="body"><span class="cat"><span data-en="">Manny X merch</span><span data-es="">Merch Manny X</span></span><h3><span data-en="">Manny X cap</span><span data-es="">Gorra Manny X</span></h3><p><span data-en="">Black snapback, glowing red X.</span><span data-es="">Snapback negra con la X roja.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="merch"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 12l-12 6 4 10 6-3v25h24V25l6 3 4-10-12-6c-2 4-6 6-10 6s-8-2-10-6z"/><path d="M27 32l6 6 6-6" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">Manny X merch</span><span data-es="">Merch Manny X</span></span><h3><span data-en="">Operator tee</span><span data-es="">Camiseta Operator</span></h3><p><span data-en="">Heavy cotton, MANNY X OPERATOR print.</span><span data-es="">Algodón grueso, estampado MANNY X OPERATOR.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="merch"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14c2-6 22-6 24 0l10 8-4 10-6-3v23H20V29l-6 3-4-10z"/><path d="M26 14c2 6 10 6 12 0" class="r"/><path d="M28 40h8"/></svg></div><div class="body"><span class="cat"><span data-en="">Manny X merch</span><span data-es="">Merch Manny X</span></span><h3><span data-en="">Night-shift hoodie</span><span data-es="">Hoodie Night Shift</span></h3><p><span data-en="">For cold docks and late gigs.</span><span data-es="">Para muelles fríos y eventos de madrugada.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="merch"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8h12v6l3 4v32a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4V18l3-4z"/><path d="M23 28h18" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">Manny X merch</span><span data-es="">Merch Manny X</span></span><h3><span data-en="">Insulated bottle</span><span data-es="">Botella térmica</span></h3><p><span data-en="">Keeps it cold all boat day.</span><span data-es="">Frío todo el día en el bote.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="max"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="12" width="36" height="16" rx="8"/><path d="M32 28v12" /><rect x="28" y="40" width="8" height="16" rx="3" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">Max's corner</span><span data-es="">Lo de Max</span></span><h3><span data-en="">Max's pet-hair roller</span><span data-es="">Rodillo de pelos de Max</span></h3><p><span data-en="">Reusable roller for couch, car and boat seats.</span><span data-es="">Rodillo reusable para sofá, carro y asientos del bote.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="max"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 14l10 6 10-6 8 8-4 30H18l-4-30z"/><path d="M18 34h28" class="r"/><path d="M32 20v32"/></svg></div><div class="body"><span class="cat"><span data-en="">Max's corner</span><span data-es="">Lo de Max</span></span><h3><span data-en="">Dog life jacket</span><span data-es="">Chaleco salvavidas para perro</span></h3><p><span data-en="">With a grab handle, for Max's boat days.</span><span data-es="">Con asa para agarrarlo, para los días de bote de Max.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="max"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="28" rx="20" ry="6"/><path d="M12 28c2 12 10 18 20 18s18-6 20-18" class="r"/><path d="M18 46h28"/></svg></div><div class="body"><span class="cat"><span data-en="">Max's corner</span><span data-es="">Lo de Max</span></span><h3><span data-en="">Collapsible water bowl</span><span data-es="">Plato de agua plegable</span></h3><p><span data-en="">Clips to the bag, folds flat.</span><span data-es="">Se engancha a la mochila y se dobla.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="max"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="18" r="8"/><path d="M24 24c8 8 4 16 12 22l10 6" class="r"/><rect x="44" y="48" width="10" height="8" rx="2"/></svg></div><div class="body"><span class="cat"><span data-en="">Max's corner</span><span data-es="">Lo de Max</span></span><h3><span data-en="">Waterproof leash</span><span data-es="">Correa impermeable</span></h3><p><span data-en="">No smell, no rot, dock-ready.</span><span data-es="">No coge olor ni se pudre, lista para el muelle.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="boat"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 22h28v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><path d="M18 22c0-6 28-6 28 0" class="r"/><path d="M24 14h16"/><path d="M26 34h12"/></svg></div><div class="body"><span class="cat"><span data-en="">Boat</span><span data-es="">Bote</span></span><h3><span data-en="">Manny X dry bag</span><span data-es="">Bolsa seca Manny X</span></h3><p><span data-en="">Roll-top, keeps cameras dry.</span><span data-es="">Cierre enrollable, mantiene las cámaras secas.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="boat"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="10" width="20" height="40" rx="4"/><path d="M16 22h32v32H16z" class="r"/><path d="M30 44h4"/></svg></div><div class="body"><span class="cat"><span data-en="">Boat</span><span data-es="">Bote</span></span><h3><span data-en="">Floating phone pouch</span><span data-es="">Funda flotante para el celular</span></h3><p><span data-en="">Touch screen through the window.</span><span data-es="">Puedes usar la pantalla a través de la funda.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="boat"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="40" width="44" height="8" rx="4"/><path d="M16 40l-4-10M32 40V26M48 40l4-10" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">Boat</span><span data-es="">Bote</span></span><h3><span data-en="">LED deck lights</span><span data-es="">Luces LED para cubierta</span></h3><p><span data-en="">Night runs and night fishing.</span><span data-es="">Para salir de noche y pescar de noche.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="boat"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="10" width="20" height="44" rx="10"/><path d="M32 4v6M32 54v6" class="r"/><path d="M22 24h20M22 40h20"/></svg></div><div class="body"><span class="cat"><span data-en="">Boat</span><span data-es="">Bote</span></span><h3><span data-en="">Boat fenders</span><span data-es="">Defensas para bote</span></h3><p><span data-en="">Protect the hull at the dock.</span><span data-es="">Protegen el casco en el muelle.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="boat"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="10" width="32" height="44" rx="4"/><path d="M16 22h32M16 42h32" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">Boat</span><span data-es="">Bote</span></span><h3><span data-en="">Quick-dry towel</span><span data-es="">Toalla de secado rápido</span></h3><p><span data-en="">Microfiber, dries in the sun fast.</span><span data-es="">Microfibra, seca rápido al sol.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="dj"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 38v-6a18 18 0 0 1 36 0v6"/><rect x="10" y="36" width="10" height="16" rx="4" class="r"/><rect x="44" y="36" width="10" height="16" rx="4" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">DJ</span><span data-es="">DJ</span></span><h3><span data-en="">Headphone stand</span><span data-es="">Base para audífonos</span></h3><p><span data-en="">For the booth or the studio desk.</span><span data-es="">Para la cabina o el escritorio del estudio.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="dj"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="4" class="r"/><path d="M22 32a10 10 0 0 1 10-10" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">DJ</span><span data-es="">DJ</span></span><h3><span data-en="">Manny X slipmats</span><span data-es="">Slipmats Manny X</span></h3><p><span data-en="">Red X on black felt.</span><span data-es="">X roja sobre fieltro negro.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="dj"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20c10 0 10 8 20 8s10-8 20-8M12 36c10 0 10 8 20 8s10-8 20-8"/><rect x="28" y="22" width="8" height="28" rx="3" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">DJ</span><span data-es="">DJ</span></span><h3><span data-en="">Cable organizer kit</span><span data-es="">Kit organizador de cables</span></h3><p><span data-en="">Velcro ties and labels for the rig.</span><span data-es="">Amarres de velcro y etiquetas para el equipo.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="dj"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 44l18-20 18 20"/><path d="M10 48h44" class="r"/><path d="M24 34h16"/></svg></div><div class="body"><span class="cat"><span data-en="">DJ</span><span data-es="">DJ</span></span><h3><span data-en="">Laptop stand</span><span data-es="">Base para laptop</span></h3><p><span data-en="">Foldable, booth-height.</span><span data-es="">Plegable, a la altura de la cabina.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="dj"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="18" width="32" height="30" rx="4"/><path d="M24 26h4v8h-4zM36 26h4v8h-4z" class="r"/><path d="M26 40h12"/></svg></div><div class="body"><span class="cat"><span data-en="">DJ</span><span data-es="">DJ</span></span><h3><span data-en="">USB / SD case</span><span data-es="">Estuche USB / SD</span></h3><p><span data-en="">Never lose a set again.</span><span data-es="">Para no perder nunca un set.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article><article class="prod reveal" data-cat="dj"><div class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c8-14 36-14 44 0"/><circle cx="16" cy="33" r="2" class="r"/><circle cx="26" cy="28" r="2" class="r"/><circle cx="38" cy="28" r="2" class="r"/><circle cx="48" cy="33" r="2" class="r"/></svg></div><div class="body"><span class="cat"><span data-en="">DJ</span><span data-es="">DJ</span></span><h3><span data-en="">RGB booth strip</span><span data-es="">Tira RGB para la cabina</span></h3><p><span data-en="">Light up the booth or the stream.</span><span data-es="">Ilumina la cabina o el stream.</span></p><span class="tag"><span data-en="">Price at launch</span><span data-es="">Precio al lanzamiento</span></span></div></article></div>
+      <div class="notify">
+        <p><strong><span data-en="">Want first dibs?</span><span data-es="">¿Quieres ser de los primeros?</span></strong><br><span style="color:var(--muted)"><span data-en="">Tell me which item you want and I'll message you the day it drops.</span><span data-es="">Dime qué producto quieres y te escribo el día que salga.</span></span></p>
+        <a class="btn primary" href="https://ig.me/m/mannyxgoat" target="_blank" rel="noopener"><span data-en="">Notify me on Instagram</span><span data-es="">Avísame por Instagram</span></a>
+        <a class="btn" href="mailto:office@taunyx.com?subject=Manny%20X%20Store%20-%20notify%20me"><span data-en="">Or by email</span><span data-es="">O por email</span> · office@taunyx.com</a>
+      </div>
+    </div>
+  </section>
 
   <section id="channels" style="padding-top:0">
     <div class="wrap">
@@ -892,6 +959,64 @@ body{top:0!important}
   let mv=null; try{mv=localStorage.getItem('mx-poll')}catch(e){}
   if(mv!==null) show(+mv);
   opts.forEach(o=>o.addEventListener('click',()=>{const v=+o.dataset.v;try{localStorage.setItem('mx-poll',v)}catch(e){};show(v)}));
+}
+</script>
+
+<script>
+{
+  // ---- store filter ----
+  const cb=[...document.querySelectorAll('.cats button')], pr=[...document.querySelectorAll('#products .prod')];
+  cb.forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;cb.forEach(x=>x.setAttribute('aria-pressed',x===b));pr.forEach(p=>{p.style.display=(c==='all'||p.dataset.cat===c)?'':'none'})}));
+
+  // ---- live tide chart (NOAA CO-OPS) ----
+  const st=document.getElementById('tdSt'), day=document.getElementById('tdDay'), svg=document.getElementById('tdSvg'), hl=document.getElementById('tdHL'), nowEl=document.getElementById('tdNow');
+  const es=()=>document.documentElement.classList.contains('lang-es');
+  function nyToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p}
+  try{st.value=localStorage.getItem('mx-tide')||st.value}catch(e){}
+  day.value=nyToday();
+  const api=(iv)=>'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=mannyxgoat.com&begin_date='+day.value.replace(/-/g,'')+'&range=24&datum=MLLW&station='+st.value+'&time_zone=lst_ldt&units=english&interval='+iv+'&format=json';
+  const tmin=s=>{const [d,t]=s.split(' ');const [H,M]=t.split(':');return (+H)*60+(+M)};
+  const fmt=m=>{let H=Math.floor(m/60)%24,M=String(m%60).padStart(2,'0');const ap=H>=12?'PM':'AM';H=H%12||12;return H+':'+M+' '+ap};
+  let seq=0;
+  async function load(){
+    const my=++seq; svg.innerHTML=''; hl.innerHTML='<div><span>NOAA</span><b>'+(es()?'Cargando…':'Loading…')+'</b></div>';
+    try{
+      const [a,b]=await Promise.all([fetch(api('30')).then(r=>r.json()),fetch(api('hilo')).then(r=>r.json())]);
+      if(my!==seq) return;
+      if(!a.predictions) throw new Error((a.error&&a.error.message)||'no data');
+      draw(a.predictions,(b.predictions||[]));
+    }catch(e){ if(my===seq){svg.innerHTML='';hl.innerHTML='<div><span>NOAA</span><b>'+(es()?'Sin datos ahora. Intenta otra estación o fecha.':'No data right now. Try another station or date.')+'</b></div>'} }
+  }
+  function draw(pts,hilo){
+    const W=svg.clientWidth||600,H=svg.clientHeight||260,pl=34,pr2=10,pt=14,pb=26;
+    const xs=pts.map(p=>tmin(p.t)),ys=pts.map(p=>+p.v);
+    const lo=Math.floor(Math.min(...ys,0)),hi=Math.ceil(Math.max(...ys));
+    const X=m=>pl+(m/1440)*(W-pl-pr2),Y=v=>pt+(1-(v-lo)/((hi-lo)||1))*(H-pt-pb);
+    let g='';
+    for(let v=lo;v<=hi;v++){g+='<line x1="'+pl+'" x2="'+(W-pr2)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#262626"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" fill="#8C8C8C" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">'+v+'</text>'}
+    const step=W<520?6:3;
+    for(let h=0;h<=24;h+=step){g+='<text x="'+X(h*60)+'" y="'+(H-6)+'" fill="#8C8C8C" font-size="11" text-anchor="middle" font-family="JetBrains Mono,monospace">'+(h===24?'':fmt(h*60).replace(':00',''))+'</text>'}
+    const d=pts.map((p,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(ys[i]).toFixed(1)).join(' ');
+    g+='<path d="'+d+' L'+X(xs[xs.length-1])+' '+Y(lo)+' L'+X(xs[0])+' '+Y(lo)+'Z" fill="rgba(227,18,11,.16)"/>';
+    g+='<path d="'+d+'" fill="none" stroke="#E3120B" stroke-width="2.5"/>';
+    hilo.forEach(p=>{const m=tmin(p.t),v=+p.v;g+='<circle cx="'+X(m)+'" cy="'+Y(v)+'" r="4" fill="#fff"/>'});
+    if(day.value===nyToday()){
+      const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);
+      const m=(+o.hour%24)*60+(+o.minute); g+='<line x1="'+X(m)+'" x2="'+X(m)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#fff" stroke-dasharray="3 4"/>';
+      let k=0;for(let i=0;i<xs.length;i++){if(xs[i]<=m)k=i}
+      const rising=(ys[Math.min(k+1,ys.length-1)]>ys[k]);
+      nowEl.textContent=(es()?'Ahora: ':'Now: ')+ys[k].toFixed(1)+' ft · '+(rising?(es()?'subiendo':'rising'):(es()?'bajando':'falling'));
+    } else nowEl.textContent='';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=g;
+    hl.innerHTML=hilo.map(p=>'<div><span>'+(p.type==='H'?(es()?'Pleamar':'High'):(es()?'Bajamar':'Low'))+'</span><b>'+fmt(tmin(p.t))+'</b><span>'+(+p.v).toFixed(1)+' ft</span></div>').join('');
+    window.__tide={pts,hilo};
+  }
+  st.addEventListener('change',()=>{try{localStorage.setItem('mx-tide',st.value)}catch(e){};load()});
+  day.addEventListener('change',load);
+  document.getElementById('tdToday').addEventListener('click',()=>{day.value=nyToday();load()});
+  const ro=new ResizeObserver(()=>{if(window.__tide)draw(window.__tide.pts,window.__tide.hilo)}); ro.observe(svg);
+  document.getElementById('langsel').addEventListener('change',()=>{if(window.__tide)setTimeout(()=>draw(window.__tide.pts,window.__tide.hilo),50)});
+  load();
 }
 </script>
 </body></html>

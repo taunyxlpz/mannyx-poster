@@ -2,7 +2,7 @@
 
 ## Backup: production as of 2026-12-04 (before the v19/v20 redesign)
 - Folder: `backup/prod-2026-12-04/` in repo `taunyxlpz/mannyx-poster`, branch `tmp-mannyxgoat-deploy`
-- Git tag: `prod-2026-12-04` (commit a5c180c9d17c388f90dbd490cf5a39e7473a0c11 = the files that were live)
+- Git branch: `backup-prod-2026-12-04` (commit a5c180c9d17c388f90dbd490cf5a39e7473a0c11 = the files that were live)
 - Verified on 2026-12-04: SHA-256 of index, sea-ray, privacy, terms and media-kit.pdf equal the files served live by mannyxgoat.com.
 - Files (10): index.html, sea-ray.html, privacy.html, terms.html, media-kit.pdf, logo.png, icon.png, og.jpg, sitemap.xml, robots.txt
 - Not part of the static site (unchanged by the redesign, nothing to restore): votes API (Pages project `mannyx-votes` + KV `mannyx_votes`), Kit form 10282988, DNS/email routing for mannyxgoat.com.

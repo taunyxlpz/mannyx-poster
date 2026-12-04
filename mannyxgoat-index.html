@@ -636,6 +636,19 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
 .dots{gap:0!important}.dots button{box-sizing:content-box!important;background-clip:content-box!important;padding:7px!important}
 .dots button[aria-current=true]{width:26px}
 
+.vote-sec{padding-block:var(--s3) 0}
+.vote{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);background:#0e0e0e}
+.vote h2{margin:.3rem 0 1rem}
+.vopts{display:grid;gap:.6rem}
+.vopt{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.3rem 1rem;text-align:left;border:1px solid var(--line);border-radius:14px;background:#141414;color:#fff;padding:.85rem 1rem;font:600 1rem var(--body);cursor:pointer;transition:border-color .15s}
+.vopt:hover{border-color:var(--brand)}
+.vopt .vbar{grid-column:1/-1;height:6px;border-radius:99px;background:#222;overflow:hidden;display:none}
+.vopt .vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--reef));transition:width .6s}
+.vopt .vp{font:600 .9rem var(--mono);color:var(--reef)}
+.vote.voted .vbar{display:block}.vote.voted .vopt{cursor:default}
+.vopt.mine{border-color:var(--reef)}
+.vmsg{margin:.8rem 0 0;color:var(--muted);font-size:.9rem}
+
 .nl-sec{padding-block:var(--s3)}
 .nl{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s3);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);background:linear-gradient(135deg,rgba(227,18,11,.16),#0d0d0d 60%)}
 .nl h2{margin:.3rem 0 .4rem}.nl p{margin:0;color:#cfcfcf}
@@ -766,6 +779,8 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
       <div class="next-up reveal"><span class="live-dot" aria-hidden="true"></span><span><span data-en="">Next could be a boat, a business, a trip or a show in New York.</span><span data-es="">Lo próximo puede ser un barco, un negocio, un viaje o un show en Nueva York.</span></span><a class="btn primary" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe so you don't miss it</span><span data-es="">Suscríbete para no perdértelo</span></a></div>
     </div>
   </section>
+
+  <section id="vote" class="vote-sec"><div class="wrap"><div class="vote reveal"><div class="label"><span data-en="">You decide</span><span data-es="">Tú decides</span></div><h2><span data-en="">Which episode do you want first?</span><span data-es="">¿Qué episodio quieres ver primero?</span></h2><div class="vopts"><button type="button" class="vopt" data-opt="searay"><span class="vl"><span data-en="">The Sea Ray in winter</span><span data-es="">El Sea Ray en invierno</span></span><span class="vbar"><i></i></span><span class="vp"></span></button><button type="button" class="vopt" data-opt="auction"><span class="vl"><span data-en="">My first car auction</span><span data-es="">Mi primera subasta de carros</span></span><span class="vbar"><i></i></span><span class="vp"></span></button><button type="button" class="vopt" data-opt="club"><span class="vl"><span data-en="">A night working a Broadway club</span><span data-es="">Una noche trabajando en un club de Broadway</span></span><span class="vbar"><i></i></span><span class="vp"></span></button><button type="button" class="vopt" data-opt="brands"><span class="vl"><span data-en="">Building VANTIDE and VULPAW</span><span data-es="">Creando VANTIDE y VULPAW</span></span><span class="vbar"><i></i></span><span class="vp"></span></button><button type="button" class="vopt" data-opt="studio"><span class="vl"><span data-en="">First set in the new studio</span><span data-es="">Primer set en el estudio nuevo</span></span><span class="vbar"><i></i></span><span class="vp"></span></button></div><p class="vmsg"><span data-en="">One vote per person. Results update live.</span><span data-es="">Un voto por persona. Los resultados se actualizan en vivo.</span></p></div></div></section>
 
   <section id="newsletter" class="nl-sec"><div class="wrap"><div class="nl reveal"><div><div class="label"><span data-en="">Newsletter · X Crew</span><span data-es="">Newsletter · X Crew</span></div><h2><span data-en="">Join the X Crew</span><span data-es="">Únete al X Crew</span></h2><p><span data-en="">New episodes, what's coming next and behind the scenes, straight to your inbox. No spam.</span><span data-es="">Episodios nuevos, lo que viene y detrás de cámaras, directo a tu correo. Sin spam.</span></p></div><form class="nlf" action="https://app.kit.com/forms/10282988/subscriptions" method="post" target="_blank"><label class="sr" style="position:absolute;left:-9999px" for="nl-email">Email</label><input id="nl-email" type="email" name="email_address" required autocomplete="email" placeholder="tu@correo.com"><button class="btn primary" type="submit"><span data-en="">Join</span><span data-es="">Unirme</span></button><p class="nlok" hidden><span data-en="">Done! Check your email to confirm.</span><span data-es="">¡Listo! Revisa tu correo para confirmar.</span></p></form></div></div></section>
 
@@ -1381,6 +1396,11 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
     el.textContent=(es?'Faltan ':'In ')+D+'d '+H+'h '+M+'m'}; f(); setInterval(f,30000);}
 }
 </script>
+<script>(function(){var API='https://mannyx-votes.pages.dev',box=document.querySelector('.vote');if(!box)return;var mine=null;try{mine=localStorage.getItem('mx-vote-next-episode')}catch(e){}
+function show(c){var t=0,k;for(k in c)t+=c[k];box.classList.add('voted');box.querySelectorAll('.vopt').forEach(function(b){var o=b.dataset.opt,n=c[o]||0,p=t?Math.round(n*100/t):0;b.querySelector('.vbar i').style.width=p+'%';b.querySelector('.vp').textContent=p+'%';b.classList.toggle('mine',o===mine);});}
+if(mine){fetch(API+'/results').then(function(r){return r.json()}).then(function(d){show(d.counts)}).catch(function(){});}
+box.querySelectorAll('.vopt').forEach(function(b){b.addEventListener('click',function(){if(mine)return;mine=b.dataset.opt;try{localStorage.setItem('mx-vote-next-episode',mine)}catch(e){}
+fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option:mine})}).then(function(r){return r.json()}).then(function(d){show(d.counts)}).catch(function(){box.querySelector('.vmsg').textContent='Error. Try again later.';});});});})();</script>
 <script>document.querySelectorAll('.nlf').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){f.querySelector('.nlok').hidden=false;f.querySelector('input').value='';}).catch(function(){f.submit();});});});</script>
 <script>(function(){document.querySelectorAll('.pcount[data-open]').forEach(function(p){var d=Math.ceil((new Date(p.dataset.open+'T00:00:00-05:00')-new Date())/864e5);var e=p.querySelector('.cde'),s=p.querySelector('.cds');if(!e)return;e.textContent=d>0?d+' days to go':'open now';s.textContent=d>0?'faltan '+d+' días':'¡abierta!';});})();</script>
 </body></html>

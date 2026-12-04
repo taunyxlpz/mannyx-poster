@@ -975,7 +975,7 @@ body{top:0!important}
   try{st.value=localStorage.getItem('mx-tide')||st.value}catch(e){}
   day.value=nyToday();
   const api=(iv)=>'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=mannyxgoat.com&begin_date='+day.value.replace(/-/g,'')+'&range=24&datum=MLLW&station='+st.value+'&time_zone=lst_ldt&units=english&interval='+iv+'&format=json';
-  const tmin=s=>{const [d,t]=s.split(' ');const [H,M]=t.split(':');return (+H)*60+(+M)};
+  const tmin=s=>{const [d,t]=s.split(' ');const [H,M]=t.split(':');return (+H)*60+(+M)+(d>day.value?1440:0)};
   const fmt=m=>{let H=Math.floor(m/60)%24,M=String(m%60).padStart(2,'0');const ap=H>=12?'PM':'AM';H=H%12||12;return H+':'+M+' '+ap};
   let seq=0;
   async function load(){
@@ -999,7 +999,7 @@ body{top:0!important}
     const d=pts.map((p,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(ys[i]).toFixed(1)).join(' ');
     g+='<path d="'+d+' L'+X(xs[xs.length-1])+' '+Y(lo)+' L'+X(xs[0])+' '+Y(lo)+'Z" fill="rgba(227,18,11,.16)"/>';
     g+='<path d="'+d+'" fill="none" stroke="#E3120B" stroke-width="2.5"/>';
-    hilo.forEach(p=>{const m=tmin(p.t),v=+p.v;g+='<circle cx="'+X(m)+'" cy="'+Y(v)+'" r="4" fill="#fff"/>'});
+    hilo=hilo.filter(p=>tmin(p.t)<=1440);hilo.forEach(p=>{const m=tmin(p.t),v=+p.v;g+='<circle cx="'+X(m)+'" cy="'+Y(v)+'" r="4" fill="#fff"/>'});
     if(day.value===nyToday()){
       const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);
       const m=(+o.hour%24)*60+(+o.minute); g+='<line x1="'+X(m)+'" x2="'+X(m)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#fff" stroke-dasharray="3 4"/>';

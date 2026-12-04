@@ -267,7 +267,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s2); fl
 <meta name="twitter:description" content="Boats, fishing, road trips, music and real life without a filter. English + Español.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='44' font-weight='900' text-anchor='middle' fill='%23E3120B'%3EX%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Manny Lopez","alternateName":["Manny X","MannyXGoat","mannyxgoat"],"url":"https://mannyxgoat.com/","jobTitle":"Content creator","description":"Bilingual creator: boats, fishing, road trips, music and real life without a filter.","knowsLanguage":["en","es"],"email":"mailto:office@taunyx.com","sameAs":["https://www.instagram.com/mannyxgoat/","https://www.youtube.com/@MannyXGoat","https://open.spotify.com/artist/5C0uI9pYtRczkpJYGvK3VL","https://music.apple.com/us/artist/mannyxgoat/1876110416","https://www.expedia.com/shop/mannyxgoat"]}
+{"@context":"https://schema.org","@type":"Person","name":"Manny Lopez","alternateName":["Manny X","MannyXGoat","mannyxgoat"],"url":"https://mannyxgoat.com/","jobTitle":"Content creator","description":"Bilingual creator: boats, fishing, road trips, music and real life without a filter.","knowsLanguage":["en","es"],"email":"mailto:office@taunyx.com","sameAs":["https://www.instagram.com/mannyxgoat/","https://www.tiktok.com/@mannyxgoat","https://www.facebook.com/profile.php?id=61596475052860","https://www.youtube.com/@grainofsandstories","https://www.youtube.com/@granitodearenahistorias","https://www.youtube.com/@AboveTheMix","https://www.youtube.com/@MannyXGoat","https://open.spotify.com/artist/5C0uI9pYtRczkpJYGvK3VL","https://music.apple.com/us/artist/mannyxgoat/1876110416","https://www.expedia.com/shop/mannyxgoat"]}
 </script>
 <meta name="description" content="Manny X (Manny Lopez, @mannyxgoat): real life without a filter. Boats, fishing, road trips, tech, music and unexpected challenges, in Spanish and English.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -375,6 +375,21 @@ body{top:0!important}
 @media (max-width:900px){.kit-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.langsel{max-width:110px}}
 </style>
+<style>
+/* ===== upgrade 3: socials, channels, partners ===== */
+.socials{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--s2)}
+.socials a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-weight:600;font-size:.9rem;padding:.55rem .95rem;border:1px solid var(--line);border-radius:999px;transition:border-color .15s}
+.socials a:hover{border-color:var(--brand)}
+.socials svg{width:16px;height:16px;fill:currentColor}
+.chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.chans a{display:flex;flex-direction:column;gap:.45rem;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:var(--s3);background:var(--surface);transition:border-color .15s,transform .15s}
+.chans a:hover{border-color:var(--brand);transform:translateY(-3px)}
+.chans .who{font:800 1.2rem/1.1 var(--display)}
+.chans .tagline{color:var(--muted);font-size:.95rem}
+.join{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:900px){.chans{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.chans{grid-template-columns:1fr}.join{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 
@@ -389,6 +404,7 @@ body{top:0!important}
       <a href="https://mannyxgoat.com/#gear"><span data-en="">Gear</span><span data-es="">Equipo</span></a>
       <a href="https://mannyxgoat.com/#music"><span data-en="">Music</span><span data-es="">Música</span></a>
       <a href="#toolkit"><span data-en="">Toolkit</span><span data-es="">Kit</span></a>
+      <a href="#channels"><span data-en="">Channels</span><span data-es="">Canales</span></a>
       <a href="#crew">Crew</a>
       <a href="https://mannyxgoat.com/#work"><span data-en="">Work with me</span><span data-es="">Colabora</span></a>
     </nav>
@@ -410,6 +426,12 @@ body{top:0!important}
         <a class="btn primary" href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener">Instagram @mannyxgoat</a>
         <a class="btn" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe on YouTube</span><span data-es="">Suscríbete en YouTube</span></a>
         <a class="btn" href="#watch"><span data-en="">▶ Watch now</span><span data-es="">▶ Ver ahora</span></a>
+      </div>
+      <div class="socials" aria-label="Social">
+        <a href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg>Instagram</a>
+        <a href="https://www.tiktok.com/@mannyxgoat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.3V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg>TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61596475052860" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg>Facebook</a>
+        <a href="https://www.youtube.com/@MannyXGoat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a>
       </div>
     </div>
     <figure class="frame">
@@ -474,6 +496,8 @@ body{top:0!important}
       <div class="join">
         <a href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span class="label">YouTube</span><strong><span data-en="">Subscribe</span><span data-es="">Suscríbete</span></strong><span><span data-en="">Full episodes, Tue &amp; Fri</span><span data-es="">Episodios completos, mar y vie</span></span></a>
         <a href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener"><span class="label">Instagram</span><strong><span data-en="">Follow</span><span data-es="">Sígueme</span></strong><span><span data-en="">A new Reel every day</span><span data-es="">Un Reel nuevo cada día</span></span></a>
+        <a href="https://www.tiktok.com/@mannyxgoat" target="_blank" rel="noopener"><span class="label">TikTok</span><strong><span data-en="">Follow</span><span data-es="">Sígueme</span></strong><span>@mannyxgoat</span></a>
+        <a href="https://www.facebook.com/profile.php?id=61596475052860" target="_blank" rel="noopener"><span class="label">Facebook</span><strong><span data-en="">Like the page</span><span data-es="">Dale like a la página</span></strong><span>Manny X</span></a>
         <a href="https://open.spotify.com/artist/5C0uI9pYtRczkpJYGvK3VL" target="_blank" rel="noopener"><span class="label">Spotify</span><strong><span data-en="">Follow the music</span><span data-es="">Sigue la música</span></strong><span><span data-en="">The beats behind the videos</span><span data-es="">Los beats de los videos</span></span></a>
         <a href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span class="label">Expedia</span><strong><span data-en="">Travel with me</span><span data-es="">Viaja conmigo</span></strong><span><span data-en="">My picks for stays</span><span data-es="">Mis hoteles favoritos</span></span></a>
       </div>
@@ -552,7 +576,7 @@ body{top:0!important}
       </div>
       <h3 style="margin-top:var(--s5);margin-bottom:var(--s2)"><span data-en="">Shop my gear</span><span data-es="">Compra mi equipo</span></h3>
       <div class="picks">
-        <a class="pick" href="https://www.awin1.com/cread.php?awinmid=97969&amp;awinaffid=3158337&amp;ued=https%3A%2F%2Fwww.redodopower.com%2F" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Power</span><span data-es="">Energía</span></span><b>Redodo LiFePO4 batteries</b><span class="d"><span data-en="">Lithium power for the boat and camping trips.</span><span data-es="">Energía de litio para el bote y los viajes de camping.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a>
+        <a class="pick" href="https://www.awin1.com/cread.php?awinmid=132025&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>Gill marine gear</b><span class="d"><span data-en="">Sailing jackets, foul-weather gear and boat apparel.</span><span data-es="">Chaquetas, ropa para mal tiempo y ropa para el bote.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=124022&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Fishing</span><span data-es="">Pesca</span></span><b>Yak Power</b><span class="d"><span data-en="">Plug-and-play power for kayak lights, chargers and electronics.</span><span data-es="">Energía lista para luces, cargadores y electrónicos del kayak.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=129285&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Fishing</span><span data-es="">Pesca</span></span><b>Shark Fishing gear</b><span class="d"><span data-en="">Rods, reels and lures built for every fishing trip.</span><span data-es="">Cañas, carretes y señuelos para cada salida de pesca.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=124170&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>Boat Trader</b><span class="d"><span data-en="">Looking for a boat? New and used boats for sale across the US.</span><span data-es="">¿Buscas bote? Botes nuevos y usados a la venta en todo EE. UU.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=97969&amp;awinaffid=3158337&amp;ued=https%3A%2F%2Fwww.redodopower.com%2F" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Power</span><span data-es="">Energía</span></span><b>Redodo LiFePO4 batteries</b><span class="d"><span data-en="">Lithium power for the boat and camping trips.</span><span data-es="">Energía de litio para el bote y los viajes de camping.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a>
         <a class="pick" href="https://www.amazon.com/dp/B082WNC4NK?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>SanDisk Extreme 256GB microSD</b><span class="d"><span data-en="">Fast card for 4K clips.</span><span data-es="">Tarjeta rápida para 4K.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
         <a class="pick" href="https://www.amazon.com/dp/B0DDL8WGH5?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>DJI Mic Mini</b><span class="d"><span data-en="">Clean voice, no cables.</span><span data-es="">Voz limpia, sin cables.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
         <a class="pick" href="https://www.amazon.com/dp/B07ZPS47VC?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>Ulanzi MT-08 mini tripod</b><span class="d"><span data-en="">Tripod and selfie stick in one.</span><span data-es="">Trípode y selfie stick en uno.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
@@ -628,6 +652,22 @@ body{top:0!important}
     </div>
   </section>
 
+
+  <section id="channels" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label"><span data-en="">More from me</span><span data-es="">Más de mí</span></div><h2><span data-en="">My other channels</span><span data-es="">Mis otros canales</span></h2></div>
+        <p><span data-en="">Different moods, same hands behind the camera.</span><span data-es="">Otros estilos, las mismas manos detrás de la cámara.</span></p>
+      </div>
+      <div class="chans">
+        <a class="reveal" href="https://www.youtube.com/@granitodearenahistorias" target="_blank" rel="noopener"><span class="label"><span data-en="">Stories · Spanish</span><span data-es="">Historias · Español</span></span><span class="who">Granito de Arena</span><span class="tagline"><span data-en="">Short animated stories with original songs, made to lift your heart.</span><span data-es="">Historias animadas cortas con canciones originales, para alentar el corazón.</span></span><span class="go">YouTube →</span></a>
+        <a class="reveal" href="https://www.youtube.com/@grainofsandstories" target="_blank" rel="noopener"><span class="label"><span data-en="">Stories · English</span><span data-es="">Historias · Inglés</span></span><span class="who">Grain of Sand</span><span class="tagline"><span data-en="">The same uplifting stories, told in English.</span><span data-es="">Las mismas historias que alientan, contadas en inglés.</span></span><span class="go">YouTube →</span></a>
+        <a class="reveal" href="https://www.youtube.com/@AboveTheMix" target="_blank" rel="noopener"><span class="label"><span data-en="">From the sky · Music</span><span data-es="">Desde el cielo · Música</span></span><span class="who">Above The Mix</span><span class="tagline"><span data-en="">The world, seen from above, set to original music.</span><span data-es="">El mundo visto desde arriba, con música original.</span></span><span class="go">YouTube →</span></a>
+        <a class="reveal" href="https://www.youtube.com/@EveningReigns" target="_blank" rel="noopener"><span class="label"><span data-en="">Art · Storytelling</span><span data-es="">Arte · Historias</span></span><span class="who">EveningReigns</span><span class="tagline"><span data-en="">Dark-glam art and storytelling. I edit for this channel.</span><span data-es="">Arte y relatos dark-glam. Soy editor de este canal.</span></span><span class="go">YouTube →</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="crew" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
@@ -674,6 +714,8 @@ body{top:0!important}
           <a class="handle" href="mailto:office@taunyx.com?subject=Manny%20X"><span>Email · office@taunyx.com</span><span>→</span></a>
           <a class="handle" href="https://ig.me/m/mannyxgoat" target="_blank" rel="noopener"><span><span data-en="">DM on Instagram</span><span data-es="">Mensaje por Instagram</span> · @mannyxgoat</span><span>→</span></a>
           <a class="handle" href="https://www.youtube.com/@MannyXGoat" target="_blank" rel="noopener"><span>YouTube · @MannyXGoat</span><span>→</span></a>
+          <a class="handle" href="https://www.tiktok.com/@mannyxgoat" target="_blank" rel="noopener"><span>TikTok · @mannyxgoat</span><span>→</span></a>
+          <a class="handle" href="https://www.facebook.com/profile.php?id=61596475052860" target="_blank" rel="noopener"><span>Facebook · Manny X</span><span>→</span></a>
           <a class="handle" href="https://open.spotify.com/artist/5C0uI9pYtRczkpJYGvK3VL" target="_blank" rel="noopener"><span>Spotify · MannyxGoat</span><span>→</span></a>
           <a class="handle" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span>Expedia · /shop/mannyxgoat</span><span>→</span></a>
           <a class="handle" href="https://www.lascosasdedanilo.com/" target="_blank" rel="noopener"><span>Crew · Las Cosas de Danilo</span><span>→</span></a>
@@ -726,6 +768,7 @@ body{top:0!important}
 <nav class="mobile-cta" aria-label="Quick links">
   <a class="primary" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe</span><span data-es="">Suscríbete</span></a>
   <a href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@mannyxgoat" target="_blank" rel="noopener">TikTok</a>
   <a href="#watch">▶ <span data-en="">Watch</span><span data-es="">Ver</span></a>
 </nav>
 <a class="toTop" id="toTop" href="#top" aria-label="Back to top">↑</a>

@@ -245,7 +245,31 @@ section { padding-block: var(--s6); }
 
 footer { border-top: 1px solid var(--line); padding-block: var(--s4); color: var(--muted); font-size: 0.9rem; }
 
-footer .wrap { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }</style>
+footer .wrap { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.motto{font:800 clamp(.95rem,1.6vw,1.15rem)/1.2 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--reef);margin:.2rem 0 .8rem}
+.projs{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+.proj{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,32px);background:linear-gradient(160deg,#171717,#0c0c0c);display:flex;flex-direction:column;gap:.7rem}
+.proj h3{margin:0;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.15}
+.proj p{margin:0;color:#cfcfcf}
+.ptop{display:flex;align-items:center;gap:.7rem}
+.pn{font:800 1.6rem/1 var(--display);color:var(--brand)}
+.pk{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.track{list-style:none;padding:0;margin:.4rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.track:before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:var(--line)}
+.st{position:relative;text-align:center;font:600 .74rem/1.25 var(--body);color:var(--muted);padding-top:28px}
+.st i{position:absolute;top:0;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:2px solid #444;background:#0c0c0c}
+.st.done{color:#fff}.st.done i{background:var(--brand);border-color:var(--brand)}
+.st.done i:after{content:"✓";position:absolute;inset:0;font:800 12px/16px var(--body);color:#fff;text-align:center}
+.st.now{color:var(--reef)}.st.now i{border-color:var(--reef);box-shadow:0 0 0 4px rgba(255,59,48,.18),0 0 16px var(--glow)}
+.st.now i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--reef);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pnow{font-size:.92rem}.pnow b{color:#fff}
+.pcount{font:600 .82rem/1.3 var(--mono);color:#fff}.pcount .cd{color:var(--reef)}
+.pgo{margin-top:auto;color:var(--reef);font-weight:700;text-decoration:none}
+.pgo:hover{text-decoration:underline}
+@media (max-width:760px){.projs{grid-template-columns:1fr}.st{font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){.st.now i:after{animation:none}}
+</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="impact-site-verification" value="a7a6b12a-ed98-499b-8339-c220d1d3e3d3">
@@ -587,14 +611,13 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
   <div class="wrap bar">
     <a class="logo notranslate" href="https://mannyxgoat.com/#top">Manny <b>X</b></a>
     <nav aria-label="Sections">
+      <a href="#projects"><span data-en="">Projects</span><span data-es="">Proyectos</span></a>
       <a href="https://mannyxgoat.com/#about"><span data-en="">About</span><span data-es="">Sobre mí</span></a>
       <a href="#watch"><span data-en="">Watch</span><span data-es="">Ver</span></a>
       <a href="https://mannyxgoat.com/#reels">Reels</a>
       <a href="https://mannyxgoat.com/#travel"><span data-en="">Travel</span><span data-es="">Viajes</span></a>
       <a href="https://mannyxgoat.com/#gear"><span data-en="">Gear</span><span data-es="">Equipo</span></a>
       <a href="https://mannyxgoat.com/#music"><span data-en="">Music</span><span data-es="">Música</span></a>
-      <a href="#toolkit"><span data-en="">Toolkit</span><span data-es="">Kit</span></a>
-      <a href="#guide"><span data-en="">Guide</span><span data-es="">Guía</span></a>
       <a href="#shop"><span data-en="">Shop</span><span data-es="">Tienda</span></a>
       <a href="#channels"><span data-en="">Channels</span><span data-es="">Canales</span></a>
       <a href="#crew">Crew</a>
@@ -614,11 +637,12 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
       <div class="label kicker"><span class="live-dot" aria-hidden="true"></span><span data-en="">Real life. No limits.</span><span data-es="">Vida real. Sin límites.</span></div>
       <h1>Manny<span class="x">X</span></h1>
       <p class="pillars-line"><span data-en="">Projects · Adventures · Tech · Business · Experiences</span><span data-es="">Proyectos · Aventuras · Tecnología · Negocios · Experiencias</span></p>
+      <p class="motto"><span data-en="">Build. Explore. Create. Live.</span><span data-es="">Construye. Explora. Crea. Vive.</span></p>
       <p class="lede"><span data-en="">For people who like to build things, discover places, solve problems, start businesses and live new experiences. Boats, projects, road trips and nights in New York, in English and Spanish.</span><span data-es="">Para la gente que disfruta construir cosas, descubrir lugares, resolver problemas, emprender y vivir experiencias nuevas. Botes, proyectos, viajes y noches en Nueva York, en inglés y español.</span></p>
       <div class="cta">
-        <a class="btn primary" href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener">Instagram @mannyxgoat</a>
-        <a class="btn" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe on YouTube</span><span data-es="">Suscríbete en YouTube</span></a>
-        <a class="btn" href="#watch"><span data-en="">▶ Watch now</span><span data-es="">▶ Ver ahora</span></a>
+        <a class="btn primary" href="https://www.youtube.com/@MannyXGoat/videos" target="_blank" rel="noopener"><span data-en="">▶ Watch the latest episode</span><span data-es="">▶ Ver el último episodio</span></a>
+        <a class="btn" href="#projects"><span data-en="">Explore projects</span><span data-es="">Ver los proyectos</span></a>
+        <a class="btn" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe</span><span data-es="">Suscríbete</span></a>
       </div>
       <div class="socials" aria-label="Social">
         <a href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg>Instagram</a>
@@ -645,27 +669,15 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
     <div class="pctl"><button type="button" id="pPrev" aria-label="Previous">←</button><div class="dots" id="pDots"></div><button type="button" id="pPause" aria-label="Pause">❚❚</button><button type="button" id="pNext" aria-label="Next">→</button></div>
   </div>
 
-  <section id="about">
-    <div class="wrap about">
-      <div class="cols">
-        <div class="label"><span data-en="">About</span><span data-es="">Sobre mí</span></div>
-        <p class="big"><span data-en="">I'm Manny Lopez. I film my life the way it happens: no studio, no script, just the camera on and whatever the day brings.</span><span data-es="">Soy Manny Lopez. Grabo mi vida como pasa: sin estudio, sin guion, la cámara prendida y lo que traiga el día.</span></p>
-      </div>
-      <div class="cols">
-        <p><span data-en="">I make content for anyone, anywhere, who likes real life with no limits. One day it's a presidential boat, the next it's new music, a road trip or fixing up my '97 boat.</span><span data-es="">Hago contenido para cualquiera, en cualquier parte, a quien le guste la vida real sin límites. Un día es un barco presidencial, al otro música nueva, un viaje por carretera o arreglando mi barco del 97.</span></p>
-        <div class="facts">
-          <div class="fact"><span class="label"><span data-en="">Language</span><span data-es="">Idioma</span></span><strong><span data-en="">14 languages · EN + ES native</span><span data-es="">14 idiomas · EN + ES nativos</span></strong></div>
-          <div class="fact"><span class="label"><span data-en="">Posting</span><span data-es="">Publico</span></span><strong><span data-en="">A new Reel every day</span><span data-es="">Un Reel nuevo cada día</span></strong></div>
-          <div class="fact"><span class="label"><span data-en="">New episodes</span><span data-es="">Episodios nuevos</span></span><strong><span data-en="">Tue &amp; Fri · 7 PM ET</span><span data-es="">Mar y Vie · 7 PM ET</span></strong></div>
-          <div class="fact"><span class="label"><span data-en="">Shot on</span><span data-es="">Grabado con</span></span><strong>DJI Osmo</strong></div>
-          <div class="fact"><span class="label"><span data-en="">Sidekick</span><span data-es="">Compañero</span></span><strong><span data-en="">X — The Operator (goat)</span><span data-es="">X — El Operador (chivo)</span></strong></div>
-        </div>
-      </div>
-    
-      <div class="pillars"><div class="pillar reveal"><span class="n">01</span><strong><span data-en="">Boats &amp; fishing</span><span data-es="">Botes y pesca</span></strong></div><div class="pillar reveal"><span class="n">02</span><strong><span data-en="">Things that break (and get fixed)</span><span data-es="">Lo que se rompe (y se arregla)</span></strong></div><div class="pillar reveal"><span class="n">03</span><strong><span data-en="">Nightlife &amp; A/V backstage</span><span data-es="">Detrás de cámaras: noche y A/V</span></strong></div><div class="pillar reveal"><span class="n">04</span><strong><span data-en="">Road trips &amp; places</span><span data-es="">Viajes y lugares</span></strong></div><div class="pillar reveal"><span class="n">05</span><strong><span data-en="">Music &amp; tech</span><span data-es="">Música y tecnología</span></strong></div></div>
+  
+
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="label"><span data-en="">Current projects</span><span data-es="">Proyectos actuales</span></div><h2><span data-en="">What I'm working on right now</span><span data-es="">En lo que estoy trabajando ahora</span></h2></div><p><span data-en="">Every project is a story with a start, problems and an ending. Follow along and see where each one is.</span><span data-es="">Cada proyecto es una historia con un inicio, problemas y un final. Síguelos y mira en qué va cada uno.</span></p></div>
+      <div class="projs"><article class="proj reveal"><div class="ptop"><span class="pn">01</span><span class="pk"><span data-en="">Boat</span><span data-es="">Bote</span></span></div><h3><span data-en="">Bringing the '97 Sea Ray back to life</span><span data-es="">Revivir el Sea Ray del 97</span></h3><p><span data-en="">A 1997 Sea Ray 250 Sundancer that shut down with an alarm and won't start. Electrical? Mechanical? We find out on camera.</span><span data-es="">Un Sea Ray 250 Sundancer del 97 que se apagó con una alarma y no arranca. ¿Eléctrico? ¿Mecánico? Lo descubrimos en cámara.</span></p><ol class="track"><li class="st done"><i aria-hidden="true"></i><span data-en="">It broke</span><span data-es="">Se dañó</span></li><li class="st now"><i aria-hidden="true"></i><span data-en="">Diagnosis</span><span data-es="">Diagnóstico</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">The repair</span><span data-es="">La reparación</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">Back on the water</span><span data-es="">De vuelta al agua</span></li></ol><p class="pnow"><b><span data-en="">Now:</span><span data-es="">Ahora:</span></b> <span data-en="">chasing the no-start fault, starting with the wiring.</span><span data-es="">buscando la falla del arranque, empezando por el cableado.</span></p><a class="pgo" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Follow the project</span><span data-es="">Seguir el proyecto</span> →</a></article><article class="proj reveal"><div class="ptop"><span class="pn">02</span><span class="pk"><span data-en="">Garage</span><span data-es="">Garaje</span></span></div><h3><span data-en="">An auction car. Can I fix it?</span><span data-es="">Un carro de subasta. ¿Lo podré arreglar?</span></h3><p><span data-en="">I buy a car nobody wants at auction and try to put it back on the road. Real costs, real mistakes.</span><span data-es="">Compro en subasta un carro que nadie quiere y trato de ponerlo a andar. Costos reales, errores reales.</span></p><ol class="track"><li class="st now"><i aria-hidden="true"></i><span data-en="">The hunt</span><span data-es="">La búsqueda</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">The buy</span><span data-es="">La compra</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">The fix</span><span data-es="">El arreglo</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">Does it run?</span><span data-es="">¿Arranca?</span></li></ol><p class="pnow"><b><span data-en="">Now:</span><span data-es="">Ahora:</span></b> <span data-en="">looking for the first car.</span><span data-es="">buscando el primer carro.</span></p><a class="pgo" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Follow the project</span><span data-es="">Seguir el proyecto</span> →</a></article><article class="proj reveal"><div class="ptop"><span class="pn">03</span><span class="pk"><span data-en="">Business</span><span data-es="">Negocio</span></span></div><h3><span data-en="">Building my own brands from zero</span><span data-es="">Creando mis propias marcas desde cero</span></h3><p><span data-en="">VANTIDE for the boat and the DJ booth, VULPAW for your dog. From supplier to the first box shipped.</span><span data-es="">VANTIDE para el bote y la cabina de DJ, VULPAW para tu perro. Desde el proveedor hasta la primera caja enviada.</span></p><ol class="track"><li class="st done"><i aria-hidden="true"></i><span data-en="">Brands created</span><span data-es="">Marcas creadas</span></li><li class="st now"><i aria-hidden="true"></i><span data-en="">Suppliers</span><span data-es="">Proveedores</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">Samples</span><span data-es="">Muestras</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">Store opens</span><span data-es="">Abre la tienda</span></li></ol><p class="pnow"><b><span data-en="">Now:</span><span data-es="">Ahora:</span></b> <span data-en="">talking to factories and choosing products.</span><span data-es="">hablando con fábricas y eligiendo productos.</span></p><p class="pcount" data-open="2027-02-07"><span data-en="">Store opens Feb 7, 2027</span><span data-es="">La tienda abre el 7 de febrero de 2027</span> · <b class="cd"><span data-en="" class="cde"></span><span data-es="" class="cds"></span></b></p><a class="pgo" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Follow the project</span><span data-es="">Seguir el proyecto</span> →</a></article><article class="proj reveal"><div class="ptop"><span class="pn">04</span><span class="pk"><span data-en="">Episodes</span><span data-es="">Episodios</span></span></div><h3><span data-en="">A day of work you never see</span><span data-es="">Un día de trabajo que nunca ves</span></h3><p><span data-en="">Behind the shows, installs and nights in New York. Episode 001 is out; next we show what the boxes were for.</span><span data-es="">Detrás de los shows, las instalaciones y las noches en Nueva York. El episodio 001 ya salió; ahora mostramos para qué eran las cajas.</span></p><ol class="track"><li class="st done"><i aria-hidden="true"></i><span data-en="">Episode 001</span><span data-es="">Episodio 001</span></li><li class="st now"><i aria-hidden="true"></i><span data-en="">Episode 002</span><span data-es="">Episodio 002</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">Episode 003</span><span data-es="">Episodio 003</span></li><li class="st "><i aria-hidden="true"></i><span data-en="">More</span><span data-es="">Más</span></li></ol><p class="pnow"><b><span data-en="">Now:</span><span data-es="">Ahora:</span></b> <span data-en="">editing episode 002.</span><span data-es="">editando el episodio 002.</span></p><a class="pgo" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Follow the project</span><span data-es="">Seguir el proyecto</span> →</a></article></div>
     </div>
   </section>
-
 
   <section id="watch">
     <div class="wrap">
@@ -708,6 +720,27 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
       <div class="sec-head"><div><div class="label"><span data-en="">Series · New episodes</span><span data-es="">Series · Episodios nuevos</span></div><h2><span data-en="">What am I doing next?</span><span data-es="">¿Qué voy a hacer ahora?</span></h2></div><p><span data-en="">Not one hobby, one kind of person: you like building, exploring, fixing and figuring it out. Every episode is a new project and you never know where the next one goes.</span><span data-es="">No es un solo tema, es un tipo de gente: te gusta construir, explorar, arreglar y resolver. Cada episodio es un proyecto nuevo y nunca sabes a dónde va el próximo.</span></p></div>
 <div class="series"><a class="serie s1 reveal" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span class="sn">01</span><span class="sk"><span data-en="">Exploration</span><span data-es="">Exploración</span></span><h3><span data-en="">I took my boat somewhere I'd never been</span><span data-es="">Me llevé mi barco a un lugar donde nunca había navegado</span></h3><p><span data-en="">New water, new route, no guide. What it takes to get there and what we find.</span><span data-es="">Agua nueva, ruta nueva, sin guía. Lo que cuesta llegar y lo que encontramos.</span></p><ol class="beats"><li><span data-en="">Explore</span><span data-es="">Exploración</span></li><li><span data-en="">Prep</span><span data-es="">Preparación</span></li><li><span data-en="">Problems</span><span data-es="">Problemas</span></li><li><span data-en="">Discoveries</span><span data-es="">Descubrimientos</span></li></ol><span class="sgo"><span data-en="">Watch the series</span><span data-es="">Ver la serie</span> →</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 40h52l-8 12H14z" fill="currentColor"/><path d="M30 8v30H12z" fill="currentColor" opacity=".7"/><path d="M34 14l16 24H34z" fill="currentColor" opacity=".45"/></svg></span></a><a class="serie s2 reveal" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span class="sn">02</span><span class="sk"><span data-en="">Weekly challenge</span><span data-es="">Reto recurrente</span></span><h3><span data-en="">I bought something broken. Can I fix it?</span><span data-es="">Compré algo que no funciona. ¿Podré arreglarlo?</span></h3><p><span data-en="">Engines, gear, gadgets, the '97 Sea Ray. I buy it broken and try to bring it back.</span><span data-es="">Motores, equipo, aparatos, el Sea Ray del 97. Lo compro dañado y trato de revivirlo.</span></p><ol class="beats"><li><span data-en="">The buy</span><span data-es="">La compra</span></li><li><span data-en="">Diagnosis</span><span data-es="">Diagnóstico</span></li><li><span data-en="">The fix</span><span data-es="">El arreglo</span></li><li><span data-en="">Does it work?</span><span data-es="">¿Funciona?</span></li></ol><span class="sgo"><span data-en="">Watch the series</span><span data-es="">Ver la serie</span> →</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M44 6a14 14 0 0 0-13 19L8 48l8 8 23-23a14 14 0 0 0 19-13l-8 8-8-2-2-8z" fill="currentColor"/></svg></span></a></div>
       <div class="next-up reveal"><span class="live-dot" aria-hidden="true"></span><span><span data-en="">Next could be a boat, a business, a trip or a show in New York.</span><span data-es="">Lo próximo puede ser un barco, un negocio, un viaje o un show en Nueva York.</span></span><a class="btn primary" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe so you don't miss it</span><span data-es="">Suscríbete para no perdértelo</span></a></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="cols">
+        <div class="label"><span data-en="">About</span><span data-es="">Sobre mí</span></div>
+        <p class="big"><span data-en="">I'm Manny Lopez. I film my life the way it happens: no studio, no script, just the camera on and whatever the day brings.</span><span data-es="">Soy Manny Lopez. Grabo mi vida como pasa: sin estudio, sin guion, la cámara prendida y lo que traiga el día.</span></p>
+      </div>
+      <div class="cols">
+        <p><span data-en="">I make content for anyone, anywhere, who likes real life with no limits. One day it's a presidential boat, the next it's new music, a road trip or fixing up my '97 boat.</span><span data-es="">Hago contenido para cualquiera, en cualquier parte, a quien le guste la vida real sin límites. Un día es un barco presidencial, al otro música nueva, un viaje por carretera o arreglando mi barco del 97.</span></p>
+        <div class="facts">
+          <div class="fact"><span class="label"><span data-en="">Language</span><span data-es="">Idioma</span></span><strong><span data-en="">14 languages · EN + ES native</span><span data-es="">14 idiomas · EN + ES nativos</span></strong></div>
+          <div class="fact"><span class="label"><span data-en="">Posting</span><span data-es="">Publico</span></span><strong><span data-en="">A new Reel every day</span><span data-es="">Un Reel nuevo cada día</span></strong></div>
+          <div class="fact"><span class="label"><span data-en="">New episodes</span><span data-es="">Episodios nuevos</span></span><strong><span data-en="">Tue &amp; Fri · 7 PM ET</span><span data-es="">Mar y Vie · 7 PM ET</span></strong></div>
+          <div class="fact"><span class="label"><span data-en="">Shot on</span><span data-es="">Grabado con</span></span><strong>DJI Osmo</strong></div>
+          <div class="fact"><span class="label"><span data-en="">Sidekick</span><span data-es="">Compañero</span></span><strong><span data-en="">X — The Operator (goat)</span><span data-es="">X — El Operador (chivo)</span></strong></div>
+        </div>
+      </div>
+    
+      <div class="pillars"><div class="pillar reveal"><span class="n">01</span><strong><span data-en="">Boats &amp; fishing</span><span data-es="">Botes y pesca</span></strong></div><div class="pillar reveal"><span class="n">02</span><strong><span data-en="">Things that break (and get fixed)</span><span data-es="">Lo que se rompe (y se arregla)</span></strong></div><div class="pillar reveal"><span class="n">03</span><strong><span data-en="">Nightlife &amp; A/V backstage</span><span data-es="">Detrás de cámaras: noche y A/V</span></strong></div><div class="pillar reveal"><span class="n">04</span><strong><span data-en="">Road trips &amp; places</span><span data-es="">Viajes y lugares</span></strong></div><div class="pillar reveal"><span class="n">05</span><strong><span data-en="">Music &amp; tech</span><span data-es="">Música y tecnología</span></strong></div></div>
     </div>
   </section>
 
@@ -1272,4 +1305,5 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
     el.textContent=(es?'Faltan ':'In ')+D+'d '+H+'h '+M+'m'}; f(); setInterval(f,30000);}
 }
 </script>
+<script>(function(){document.querySelectorAll('.pcount[data-open]').forEach(function(p){var d=Math.ceil((new Date(p.dataset.open+'T00:00:00-05:00')-new Date())/864e5);var e=p.querySelector('.cde'),s=p.querySelector('.cds');if(!e)return;e.textContent=d>0?d+' days to go':'open now';s.textContent=d>0?'faltan '+d+' días':'¡abierta!';});})();</script>
 </body></html>

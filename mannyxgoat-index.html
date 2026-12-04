@@ -635,6 +635,13 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
 .slot .countdown,.pillar .n,.tide .now,.prod .cat,.gcard .st,.adv em,.launch .cd,.pillars-line{color:var(--reef)}
 .dots{gap:0!important}.dots button{box-sizing:content-box!important;background-clip:content-box!important;padding:7px!important}
 .dots button[aria-current=true]{width:26px}
+
+.nl-sec{padding-block:var(--s3)}
+.nl{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s3);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);background:linear-gradient(135deg,rgba(227,18,11,.16),#0d0d0d 60%)}
+.nl h2{margin:.3rem 0 .4rem}.nl p{margin:0;color:#cfcfcf}
+.nlf{display:flex;flex-wrap:wrap;gap:.6rem}.nlf input{flex:1;min-width:200px;padding:.85rem 1rem;border-radius:999px;border:1px solid var(--line);background:#0a0a0a;color:#fff;font:500 1rem var(--body)}
+.nlf .nlok{flex-basis:100%;color:#7be07b;font-weight:600}
+@media (max-width:760px){.nl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -759,6 +766,8 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
       <div class="next-up reveal"><span class="live-dot" aria-hidden="true"></span><span><span data-en="">Next could be a boat, a business, a trip or a show in New York.</span><span data-es="">Lo próximo puede ser un barco, un negocio, un viaje o un show en Nueva York.</span></span><a class="btn primary" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe so you don't miss it</span><span data-es="">Suscríbete para no perdértelo</span></a></div>
     </div>
   </section>
+
+  <section id="newsletter" class="nl-sec"><div class="wrap"><div class="nl reveal"><div><div class="label"><span data-en="">Newsletter · X Crew</span><span data-es="">Newsletter · X Crew</span></div><h2><span data-en="">Join the X Crew</span><span data-es="">Únete al X Crew</span></h2><p><span data-en="">New episodes, what's coming next and behind the scenes, straight to your inbox. No spam.</span><span data-es="">Episodios nuevos, lo que viene y detrás de cámaras, directo a tu correo. Sin spam.</span></p></div><form class="nlf" action="https://app.kit.com/forms/10282988/subscriptions" method="post" target="_blank"><label class="sr" style="position:absolute;left:-9999px" for="nl-email">Email</label><input id="nl-email" type="email" name="email_address" required autocomplete="email" placeholder="tu@correo.com"><button class="btn primary" type="submit"><span data-en="">Join</span><span data-es="">Unirme</span></button><p class="nlok" hidden><span data-en="">Done! Check your email to confirm.</span><span data-es="">¡Listo! Revisa tu correo para confirmar.</span></p></form></div></div></section>
 
   <section id="about">
     <div class="wrap about">
@@ -1372,5 +1381,6 @@ nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
     el.textContent=(es?'Faltan ':'In ')+D+'d '+H+'h '+M+'m'}; f(); setInterval(f,30000);}
 }
 </script>
+<script>document.querySelectorAll('.nlf').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){f.querySelector('.nlok').hidden=false;f.querySelector('input').value='';}).catch(function(){f.submit();});});});</script>
 <script>(function(){document.querySelectorAll('.pcount[data-open]').forEach(function(p){var d=Math.ceil((new Date(p.dataset.open+'T00:00:00-05:00')-new Date())/864e5);var e=p.querySelector('.cde'),s=p.querySelector('.cds');if(!e)return;e.textContent=d>0?d+' days to go':'open now';s.textContent=d>0?'faltan '+d+' días':'¡abierta!';});})();</script>
 </body></html>

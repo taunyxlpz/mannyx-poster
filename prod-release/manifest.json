@@ -4,7 +4,7 @@
    "name": "404.html",
    "type": "text/html",
    "path": "/404",
-   "bytes": 105137
+   "bytes": 105446
   },
   {
    "name": "OFL-JetBrainsMono.txt",
@@ -25,10 +25,16 @@
    "bytes": 352
   },
   {
+   "name": "about.html",
+   "type": "text/html",
+   "path": "/about",
+   "bytes": 107886
+  },
+  {
    "name": "auction-car.html",
    "type": "text/html",
    "path": "/auction-car",
-   "bytes": 109309
+   "bytes": 109630
   },
   {
    "name": "band.webp",
@@ -40,19 +46,25 @@
    "name": "brands.html",
    "type": "text/html",
    "path": "/brands",
-   "bytes": 110603
+   "bytes": 110153
   },
   {
    "name": "crew.html",
    "type": "text/html",
    "path": "/crew",
-   "bytes": 111488
+   "bytes": 111825
   },
   {
    "name": "episodes.html",
    "type": "text/html",
    "path": "/episodes",
-   "bytes": 113311
+   "bytes": 113632
+  },
+  {
+   "name": "explore.html",
+   "type": "text/html",
+   "path": "/explore",
+   "bytes": 143857
   },
   {
    "name": "icon.png",
@@ -64,7 +76,7 @@
    "name": "index.html",
    "type": "text/html",
    "path": "/",
-   "bytes": 193455
+   "bytes": 136925
   },
   {
    "name": "jetbrains-mono-cyrillic-ext-wght-normal.woff2",
@@ -113,6 +125,12 @@
    "type": "image/webp",
    "path": "/manny-x.webp",
    "bytes": 23796
+  },
+  {
+   "name": "mannyx-logo.webp",
+   "type": "image/webp",
+   "path": "/mannyx-logo.webp",
+   "bytes": 11824
   },
   {
    "name": "media-kit.pdf",
@@ -187,16 +205,28 @@
    "bytes": 58133
   },
   {
+   "name": "ohmkor-logo.webp",
+   "type": "image/webp",
+   "path": "/ohmkor-logo.webp",
+   "bytes": 11680
+  },
+  {
    "name": "privacy.html",
    "type": "text/html",
    "path": "/privacy",
-   "bytes": 111538
+   "bytes": 111859
   },
   {
    "name": "projects.html",
    "type": "text/html",
    "path": "/projects",
-   "bytes": 117460
+   "bytes": 117667
+  },
+  {
+   "name": "razkor-logo.webp",
+   "type": "image/webp",
+   "path": "/razkor-logo.webp",
+   "bytes": 10388
   },
   {
    "name": "robots.txt",
@@ -238,19 +268,19 @@
    "name": "sea-ray.html",
    "type": "text/html",
    "path": "/sea-ray",
-   "bytes": 117095
+   "bytes": 117416
   },
   {
    "name": "shop.html",
    "type": "text/html",
    "path": "/shop",
-   "bytes": 152597
+   "bytes": 108909
   },
   {
    "name": "sitemap.xml",
    "type": "application/xml",
    "path": "/sitemap.xml",
-   "bytes": 1029
+   "bytes": 1188
   },
   {
    "name": "sr-1100-142f08-600.avif",
@@ -328,13 +358,25 @@
    "name": "terms.html",
    "type": "text/html",
    "path": "/terms",
-   "bytes": 108654
+   "bytes": 108975
   },
   {
    "name": "watch.html",
    "type": "text/html",
    "path": "/watch",
-   "bytes": 118602
+   "bytes": 119234
+  },
+  {
+   "name": "wolfkor-logo.webp",
+   "type": "image/webp",
+   "path": "/wolfkor-logo.webp",
+   "bytes": 20558
+  },
+  {
+   "name": "work-with-me.html",
+   "type": "text/html",
+   "path": "/work-with-me",
+   "bytes": 125668
   }
  ]
 }

@@ -1,0 +1,1188 @@
+<!DOCTYPE html><html lang="en" class="lang-en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --ink: #070707; --surface: #121212; --line: #262626; --fg: #FFFFFF; --muted: #8C8C8C; --brand: #E3120B; --reef: #FF3B30; --sun: #FF3B30; --on-reef: #FFFFFF; --glow: rgba(227,18,11,.55); --display: "Montserrat", "Arial Black", system-ui, sans-serif; --body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; --s1: .75rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 6rem; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+}
+
+body { margin: 0px; background: var(--ink) radial-gradient(circle, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1.4px) 0 0/22px 22px; color: var(--fg); font: 400 1.0625rem/1.6 var(--body); }
+
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--reef); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0px auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; text-wrap: balance; margin: 0px; letter-spacing: -0.01em; }
+
+h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+
+h3 { font-size: 1.35rem; font-weight: 800; }
+
+p { margin: 0px; max-width: 62ch; }
+
+.label { font: 500 .72rem/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+.lang-es [data-en] { display: none; }
+
+.lang-en [data-es] { display: none; }
+
+body::before { content: ""; position: fixed; inset: 0px 0px auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+
+.bar { display: flex; align-items: center; gap: var(--s3); padding-block: 0.8rem; }
+
+.logo { font: 800 1.35rem/1 var(--display); text-decoration: none; letter-spacing: -0.02em; }
+
+.logo b { color: var(--brand); font-style: italic; display: inline-block; transform: skewX(-8deg); text-shadow: 0 0 12px var(--glow); }
+
+nav { display: flex; gap: var(--s3); margin-left: auto; flex-wrap: wrap; }
+
+nav a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--muted); }
+
+nav a:hover { color: var(--fg); }
+
+.toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: 0 0 auto; }
+
+.toggle button { color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; inset: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cx: unset; cy: unset; d: unset; display: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding-inline: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-inset: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset; cursor: pointer; font: 500 .75rem/1 var(--mono); padding: 0.45rem 0.7rem; color: var(--muted); }
+
+.toggle button[aria-pressed="true"] { background: var(--brand); color: var(--on-reef); }
+
+@media (max-width: 760px) {
+  nav { display: none; }
+  .toggle { margin-left: auto; }
+}
+
+.hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--s4); align-items: center; padding-block: var(--s5) var(--s5); }
+
+.hero h1 { font-size: clamp(3.4rem, 10vw, 7.5rem); letter-spacing: -0.035em; }
+
+.hero h1 .x { color: var(--brand); font-style: italic; font-weight: 900; display: inline-block; transform: skewX(-8deg); text-shadow: 0 0 28px var(--glow), 0 0 6px var(--glow); }
+
+.hero .kicker { margin-bottom: var(--s2); }
+
+.hero .lede { font-size: 1.25rem; margin-top: var(--s3); color: var(--fg); }
+
+.flag { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 0.4rem; }
+
+.flag i { width: 10px; height: 10px; display: block; }
+
+.cta { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 600; padding: 0.85rem 1.25rem; border-radius: 999px; border: 1px solid var(--line); }
+
+.btn.primary { background: var(--brand); color: var(--on-reef); border-color: var(--brand); box-shadow: 0 0 22px var(--glow); }
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn { transition: transform 0.15s; }
+
+.frame { position: relative; margin: 0px; }
+
+.frame img { display: block; width: 100%; height: auto; border-radius: 18px; aspect-ratio: 4 / 3.6; object-fit: cover; }
+
+.frame img.avatar { aspect-ratio: 1 / 1; max-width: 480px; margin-inline: auto; border: 2px solid var(--brand); box-shadow: 0 0 40px var(--glow); }
+
+.frame:has(.avatar) figcaption { max-width: 456px; margin-inline: auto; }
+
+.frame figcaption { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; font: 500 .68rem/1 var(--mono); letter-spacing: 0.06em; color: rgb(255, 255, 255); text-shadow: rgba(0, 0, 0, 0.8) 0px 1px 6px; }
+
+.rec::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: rgb(255, 75, 62); margin-right: 6px; vertical-align: 1px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-block: var(--s4); }
+}
+
+section { padding-block: var(--s6); }
+
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s4); }
+
+.sec-head p { color: var(--muted); }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: start; }
+
+.about .big { font: 500 clamp(1.4rem, 2.6vw, 1.9rem)/1.3 var(--display); }
+
+.about .cols { display: grid; gap: var(--s3); }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+
+.fact { border-top: 1px solid var(--line); padding-top: var(--s1); }
+
+.fact strong { display: block; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .about { grid-template-columns: 1fr; gap: var(--s4); }
+}
+
+.reels { display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: var(--s2); }
+
+.reel { display: flex; flex-direction: column; gap: var(--s1); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: var(--s2); min-width: 0px; }
+
+.reel:hover { border-color: var(--reef); }
+
+.reel .tag { font: 500 .68rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sun); }
+
+.reel h3 { font-size: 1.15rem; }
+
+.reel p { color: var(--muted); font-size: 0.95rem; }
+
+.reel .go { margin-top: auto; font: 500 .75rem/1 var(--mono); color: var(--reef); }
+
+@media (max-width: 900px) {
+  .reels { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .reels { grid-template-columns: 1fr; }
+}
+
+.band { position: relative; min-height: 340px; display: flex; align-items: end; background: center center / cover no-repeat rgb(7, 7, 7); color: rgb(255, 255, 255); }
+
+.band::after { content: ""; position: absolute; inset: 0px; background: linear-gradient(rgba(7, 7, 7, 0.1) 30%, rgba(7, 7, 7, 0.88)); }
+
+.band .wrap { position: relative; z-index: 1; padding-block: var(--s4); width: 100%; }
+
+.band h2 { max-width: 16ch; }
+
+.band .label { color: rgb(217, 217, 217); }
+
+.trips { display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: var(--s2); }
+
+.trip { display: flex; flex-direction: column; gap: 0.4rem; border-top: 3px solid var(--brand); padding-top: var(--s2); text-decoration: none; min-width: 0px; }
+
+.trip:hover h3 { color: var(--reef); }
+
+.trip .coord { font: 400 .72rem/1 var(--mono); color: var(--muted); }
+
+.trip p { font-size: 0.92rem; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .trips { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .trips { grid-template-columns: 1fr; }
+}
+
+.gear { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: var(--s2); }
+
+.kit { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: var(--s3); display: flex; flex-direction: column; gap: var(--s1); min-width: 0px; }
+
+.kit .use { font: 500 .7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--reef); }
+
+.kit p { color: var(--muted); font-size: 0.95rem; }
+
+.kit .shop { margin-top: auto; padding-top: var(--s1); font: 600 .9rem/1.2 var(--body); color: var(--reef); text-decoration: none; }
+
+.kit .shop:hover { text-decoration: underline; }
+
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s1); }
+
+.pick { display: flex; flex-direction: column; gap: 0.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--s2); text-decoration: none; min-width: 0px; }
+
+.pick:hover { border-color: var(--brand); }
+
+.pick .use { font: 500 .66rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--reef); }
+
+.pick b { font: 700 1rem/1.25 var(--display); }
+
+.pick .d { color: var(--muted); font-size: 0.88rem; }
+
+.pick .go { margin-top: auto; padding-top: 0.3rem; color: var(--reef); font-weight: 600; font-size: 0.85rem; }
+
+.disclose { margin-top: var(--s2); font-size: 0.8rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .gear { grid-template-columns: 1fr; }
+}
+
+.music { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--s4); align-items: center; }
+
+.stream { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
+
+.stream .btn { padding: 0.6rem 1rem; font-size: 0.92rem; }
+
+.eq { display: flex; align-items: end; gap: 5px; height: 120px; }
+
+.eq span { flex: 1 1 0%; background: var(--brand); border-radius: 3px 3px 0px 0px; opacity: 0.85; animation: 1.6s ease-in-out 0s infinite normal none running bounce; }
+
+@keyframes bounce { 
+  0%, 100% { height: var(--h); }
+  50% { height: calc(var(--h) * .45); }
+}
+
+@media (max-width: 760px) {
+  .music { grid-template-columns: 1fr; }
+}
+
+.work { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s4); }
+
+.work ul { list-style: none; margin: 0px; padding: 0px; display: grid; gap: var(--s1); }
+
+.work li { display: flex; gap: 0.6rem; }
+
+.work li::before { content: "→"; color: var(--reef); font-family: var(--mono); }
+
+.contact { display: grid; gap: var(--s2); align-content: start; }
+
+.handle { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; text-decoration: none; min-width: 0px; }
+
+.handle span:first-child { overflow-wrap: anywhere; }
+
+.handle:hover { border-color: var(--reef); }
+
+@media (max-width: 760px) {
+  .work { grid-template-columns: 1fr; }
+}
+
+footer { border-top: 1px solid var(--line); padding-block: var(--s4); color: var(--muted); font-size: 0.9rem; }
+
+footer .wrap { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.motto{font:800 clamp(.95rem,1.6vw,1.15rem)/1.2 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--reef);margin:.2rem 0 .8rem}
+.projs{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+.proj{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,32px);background:linear-gradient(160deg,#171717,#0c0c0c);display:flex;flex-direction:column;gap:.7rem}
+.proj h3{margin:0;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.15}
+.proj p{margin:0;color:#cfcfcf}
+.ptop{display:flex;align-items:center;gap:.7rem}
+.pn{font:800 1.6rem/1 var(--display);color:var(--brand)}
+.pk{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.track{list-style:none;padding:0;margin:.4rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.track:before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:var(--line)}
+.st{position:relative;text-align:center;font:600 .74rem/1.25 var(--body);color:var(--muted);padding-top:28px}
+.st i{position:absolute;top:0;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:2px solid #444;background:#0c0c0c}
+.st.done{color:#fff}.st.done i{background:var(--brand);border-color:var(--brand)}
+.st.done i:after{content:"✓";position:absolute;inset:0;font:800 12px/16px var(--body);color:#fff;text-align:center}
+.st.now{color:var(--reef)}.st.now i{border-color:var(--reef);box-shadow:0 0 0 4px rgba(255,59,48,.18),0 0 16px var(--glow)}
+.st.now i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--reef);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pnow{font-size:.92rem}.pnow b{color:#fff}
+.pcount{font:600 .82rem/1.3 var(--mono);color:#fff}.pcount .cd{color:var(--reef)}
+.pgo{margin-top:auto;color:var(--reef);font-weight:700;text-decoration:none}
+.pgo:hover{text-decoration:underline}
+.eps-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 var(--s2)}
+.feat-sec{padding-block:var(--s5) var(--s3)}
+.feat{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s4);align-items:center}
+.feat-img{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(227,18,11,.18)}
+.feat-img img{display:block;width:100%;height:auto}
+.feat-txt h2{font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.08;margin:.6rem 0 .8rem}
+.feat-txt p{color:#cfcfcf;margin:0 0 1.2rem}
+.feat-txt .label{display:flex;align-items:center;gap:.5rem}
+@media (max-width:900px){.feat{grid-template-columns:1fr}}
+@media (min-width:1100px){.crew{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#proj-boat{scroll-margin-top:90px}
+html.translated-rtl .wrap,html.translated-rtl .feat-txt,html.translated-rtl .proj,html.translated-rtl .ep,html.translated-rtl .crew a{direction:rtl;text-align:right}
+html.translated-rtl .cta{justify-content:flex-start}
+.eps-head .btn{white-space:nowrap;flex:none}
+#start{scroll-margin-top:90px}
+.eps-head h3{margin:0;font-size:clamp(1.1rem,1.8vw,1.35rem)}
+.eps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-bottom:var(--s4)}
+.ep{display:flex;flex-direction:column;gap:.45rem;text-decoration:none;color:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 14px;background:#101010;transition:transform .15s,border-color .15s}
+a.ep:hover{transform:translateY(-2px);border-color:var(--brand)}
+.eth{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1a1a1a}
+.eth img{width:100%;height:100%;object-fit:cover;display:block}
+.eplay{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:.8rem;box-shadow:0 0 14px var(--glow)}
+.esoon{position:absolute;inset:0;display:grid;place-items:center;font:800 2.2rem/1 var(--display);color:#333}
+.enum{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--reef)}
+.etl{font-weight:700;line-height:1.25;font-size:.95rem}
+.ego{margin-top:auto;color:var(--reef);font-weight:700;font-size:.88rem;text-decoration:none}
+.ep.epsoon{border-style:dashed}
+@media (max-width:900px){.eps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.projs{grid-template-columns:1fr}.st{font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){.st.now i:after{animation:none}}
+</style>
+
+<link rel="preload" as="font" type="font/woff2" href="/montserrat-latin-wght-normal.woff2" crossorigin>
+<style>@font-face { font-family: 'Montserrat'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/montserrat-cyrillic-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/montserrat-cyrillic-wght-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/montserrat-vietnamese-wght-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/montserrat-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/montserrat-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-display: swap; font-weight: 100 900; src: url(/montserrat-cyrillic-ext-wght-italic.woff2) format('woff2'); unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-display: swap; font-weight: 100 900; src: url(/montserrat-cyrillic-wght-italic.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-display: swap; font-weight: 100 900; src: url(/montserrat-vietnamese-wght-italic.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-display: swap; font-weight: 100 900; src: url(/montserrat-latin-ext-wght-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-display: swap; font-weight: 100 900; src: url(/montserrat-latin-wght-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url(/jetbrains-mono-cyrillic-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url(/jetbrains-mono-cyrillic-wght-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url(/jetbrains-mono-greek-wght-normal.woff2) format('woff2'); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url(/jetbrains-mono-vietnamese-wght-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url(/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url(/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="impact-site-verification" value="a7a6b12a-ed98-499b-8339-c220d1d3e3d3">
+<meta name="impact-site-verification" value="24ff6e2f-efa9-45a7-89ee-256e358ab48a">
+<title>Explore · Travel, gear &amp; boat tools · Manny X</title>
+<link rel="canonical" href="https://mannyxgoat.com/explore">
+<meta name="theme-color" content="#070707">
+<meta name="author" content="Manny Lopez">
+<meta name="keywords" content="Manny X, mannyxgoat, Manny Lopez, vlog, boats, fishing, road trips, Afro House, creador dominicano, pesca, botes, vida real sin límites, proyectos, aventuras, tecnología, negocios">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Manny X">
+<meta property="og:url" content="https://mannyxgoat.com/explore">
+<meta property="og:title" content="Explore · Travel, gear &amp; boat tools · Manny X">
+<meta property="og:description" content="Explore the Manny X universe: travel picks, the gear I use, free boat-day tools (tides, checklists, permits) and a fishing, boating and camping guide for NJ and NY.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
+<meta name="twitter:site" content="@mannyxgoat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Explore · Travel, gear &amp; boat tools · Manny X">
+<meta name="twitter:description" content="Explore the Manny X universe: travel picks, the gear I use, free boat-day tools (tides, checklists, permits) and a fishing, boating and camping guide for NJ and NY.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='44' font-weight='900' text-anchor='middle' fill='%23E3120B'%3EX%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Manny Lopez","alternateName":["Manny X","MannyXGoat","mannyxgoat"],"url":"https://mannyxgoat.com/","jobTitle":["Content creator","Music producer","Entrepreneur","Audiovisual producer"],"description":"Bilingual creator: boats, fishing, road trips, music and real life without a filter.","knowsLanguage":["en","es"],"email":"mailto:office@taunyx.com","sameAs":["https://www.instagram.com/mannyxgoat/","https://www.tiktok.com/@mannyxgoat","https://www.facebook.com/profile.php?id=61596475052860","https://www.youtube.com/@grainofsandstories","https://www.youtube.com/@granitodearenahistorias","https://www.youtube.com/@AboveTheMix","https://www.youtube.com/@EveningReigns","https://www.youtube.com/@MannyXGoat","https://open.spotify.com/artist/5C0uI9pYtRczkpJYGvK3VL","https://music.apple.com/us/artist/mannyxgoat/1876110416","https://www.expedia.com/shop/mannyxgoat"]}
+</script>
+<meta name="description" content="Explore the Manny X universe: travel picks, the gear I use, free boat-day tools (tides, checklists, permits) and a fishing, boating and camping guide for NJ and NY.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" as="image" href="/manny-x.webp" fetchpriority="high">
+
+
+<style>
+/* ===== Manny X upgrade ===== */
+.live-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--glow);animation:mxpulse 1.8s infinite;margin-right:.45rem;vertical-align:middle}
+@keyframes mxpulse{0%{box-shadow:0 0 0 0 var(--glow)}70%{box-shadow:0 0 0 12px rgba(227,18,11,0)}100%{box-shadow:0 0 0 0 rgba(227,18,11,0)}}
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.ticker-track{display:flex;gap:3rem;width:max-content;padding-block:.85rem;animation:mxscroll 38s linear infinite;font:800 .95rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.ticker-track span{white-space:nowrap}
+.ticker-track b{color:var(--brand);margin-right:3rem}
+@keyframes mxscroll{to{transform:translateX(-50%)}}
+.watch-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--s3);align-items:start}
+.player{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 40px -12px var(--glow)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;cursor:pointer;background:radial-gradient(circle at 50% 40%,rgba(227,18,11,.35),transparent 60%),#0b0b0b;color:var(--fg);border:0;width:100%;font:inherit}
+.player .play{width:84px;height:84px;border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 30px var(--glow);transition:transform .15s}
+.player .poster:hover .play{transform:scale(1.07)}
+.player .play svg{width:34px;height:34px;margin-left:5px;fill:#fff}
+.schedule{display:grid;gap:var(--s2)}
+.slot{border:1px solid var(--line);border-radius:16px;padding:var(--s3);background:var(--surface)}
+.slot strong{display:block;font:800 1.5rem/1.1 var(--display);margin-top:.4rem}
+.slot .countdown{font:500 1.05rem/1.3 var(--mono);color:var(--brand);margin-top:.35rem}
+.join{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.join a{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:var(--s3);background:var(--surface);transition:border-color .15s,transform .15s}
+.join a:hover{border-color:var(--brand);transform:translateY(-3px)}
+.join strong{font:800 1.15rem/1.1 var(--display)}
+.join span{color:var(--muted);font-size:.92rem}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.crew a,.crew div.open{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:var(--s3);background:var(--surface);transition:border-color .15s,transform .15s}
+.crew a:hover{border-color:var(--brand);transform:translateY(-3px)}
+.crew .open{border-style:dashed!important;color:var(--muted)}
+.crew .who{font:800 1.3rem/1.1 var(--display)}
+.crew .tagline{color:var(--muted)}
+.pillars{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin-top:var(--s4)}
+.pillar{border:1px solid var(--line);border-radius:16px;padding:var(--s2) var(--s3);background:var(--surface)}
+.pillar .n{font:500 .72rem/1 var(--mono);color:var(--brand)}
+.pillar strong{display:block;font:800 1.05rem/1.15 var(--display);margin-top:.5rem}
+.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s4)}
+.pkg{border:1px solid var(--line);border-radius:18px;padding:var(--s3);background:var(--surface);display:flex;flex-direction:column;gap:.6rem}
+.pkg.hot{border-color:var(--brand);box-shadow:0 0 36px -14px var(--glow)}
+.pkg h3{font-size:1.25rem}
+.pkg ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.pkg .label{color:var(--brand)}
+.mailbtn{margin-top:var(--s3)}
+.mobile-cta{display:none}
+.toTop{position:fixed;right:18px;bottom:18px;z-index:8;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 85%,transparent);color:var(--fg);display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(8px)}
+.toTop.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .watch-grid{grid-template-columns:1fr}
+  .join,.crew,.packages{grid-template-columns:1fr 1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .join,.crew,.packages{grid-template-columns:1fr}
+  .mobile-cta{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;gap:.5rem;padding:.5rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(10px)}
+  .mobile-cta a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:.9rem;padding:.7rem .5rem;border-radius:999px;border:1px solid var(--line)}
+  .mobile-cta a.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .toTop{bottom:86px}
+  footer{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+
+<style>
+/* ===== upgrade 2: languages, toolkit, poll ===== */
+.langsel{min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:600 .85rem/1 var(--body);padding:.45rem .7rem;cursor:pointer}
+.langsel:focus-visible{outline:2px solid var(--reef);outline-offset:2px}
+#gt-el,.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt{display:none!important}
+body{top:0!important}
+.toggle{display:none!important}
+.kit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s3);align-items:start}
+.check{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:var(--s3)}
+.check h3{margin-bottom:.4rem}
+.check .meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:.8rem 0 1rem}
+.check .meter i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.check label{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.35rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check label:last-of-type{border-bottom:0}
+.check input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.check .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.check button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.85rem;cursor:pointer}
+.links{display:grid;gap:var(--s2)}
+.links a{display:flex;justify-content:space-between;gap:1rem;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:var(--s2) var(--s3);background:var(--surface);transition:border-color .15s}
+.links a:hover{border-color:var(--brand)}
+.links strong{display:block;font:800 1.05rem/1.2 var(--display)}
+.links small{color:var(--muted);font-size:.9rem}
+.poll{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:var(--s3);max-width:760px}
+.poll .opts{display:grid;gap:.6rem;margin-top:var(--s2)}
+.poll button.opt{position:relative;overflow:hidden;text-align:left;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--ink);color:var(--fg);font:600 1rem/1.2 var(--body);padding:.8rem 1rem;cursor:pointer}
+.poll button.opt:hover{border-color:var(--brand)}
+.poll button.opt .bar{position:absolute;inset:0 auto 0 0;width:0;background:rgba(227,18,11,.22);transition:width .5s}
+.poll button.opt span{position:relative}
+.poll button.opt.mine{border-color:var(--brand)}
+.poll .after{display:none;margin-top:var(--s2);gap:.6rem;flex-wrap:wrap;align-items:center}
+.poll.voted .after{display:flex}
+.poll .note{color:var(--muted);font-size:.85rem;margin-top:.6rem}
+@media (max-width:900px){.kit-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.langsel{max-width:110px}}
+</style>
+<style>
+/* ===== upgrade 3: socials, channels, partners ===== */
+.socials{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--s2)}
+.socials a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-weight:600;font-size:.9rem;padding:.55rem .95rem;border:1px solid var(--line);border-radius:999px;transition:border-color .15s}
+.socials a:hover{border-color:var(--brand)}
+.socials svg{width:16px;height:16px;fill:currentColor}
+.chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.chans a{display:flex;flex-direction:column;gap:.45rem;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:var(--s3);background:var(--surface);transition:border-color .15s,transform .15s}
+.chans a:hover{border-color:var(--brand);transform:translateY(-3px)}
+.chans .who{font:800 1.2rem/1.1 var(--display)}
+.chans .tagline{color:var(--muted);font-size:.95rem}
+.join{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:900px){.chans{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.chans{grid-template-columns:1fr}.join{grid-template-columns:1fr!important}}
+</style>
+<style>
+/* ===== upgrade 4: live tides + store ===== */
+.tide{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:var(--s3);margin-top:var(--s4)}
+.tide .ctrl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0 1rem}
+.tide select,.tide input{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--ink);color:var(--fg);font:500 .95rem var(--body);padding:.4rem .7rem;color-scheme:dark}
+.tide .fig{position:relative;height:260px}
+.tide svg{position:absolute;inset:0;width:100%;height:100%}
+.tide .hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.tide .hl div{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.tide .hl b{display:block;font:800 1.1rem/1.2 var(--display)}
+.tide .hl span{font:500 .72rem/1 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.tide .now{font:500 .85rem var(--mono);color:var(--brand)}
+.tide .src{color:var(--muted);font-size:.8rem;margin-top:.6rem}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s3);flex-wrap:wrap}
+.soon{display:inline-flex;align-items:center;gap:.5rem;font:700 .8rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--brand);border-radius:999px;padding:.55rem .9rem;box-shadow:0 0 24px -6px var(--glow)}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:var(--s3) 0}
+.cats button{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:600 .9rem var(--body);padding:.5rem 1rem;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--brand);border-color:var(--brand)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.prod{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.prod .art{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(227,18,11,.28),transparent 65%),#0c0c0c;border-bottom:1px solid var(--line)}
+.prod .art svg{width:46%;height:auto;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.prod .art svg .r{stroke:var(--brand)}
+.prod .body{padding:var(--s2) var(--s2) var(--s3);display:flex;flex-direction:column;gap:.35rem;flex:1}
+.prod .cat{font:500 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.prod h3{font-size:1.05rem}
+.prod p{color:var(--muted);font-size:.9rem}
+.prod .tag{margin-top:auto;padding-top:.5rem;font:600 .82rem var(--mono);color:var(--muted)}
+.notify{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:var(--s4);border:1px dashed var(--line);border-radius:18px;padding:var(--s3)}
+.notify p{flex:1 1 280px}
+@media (max-width:900px){.products{grid-template-columns:1fr 1fr}.tide .hl{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.products{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===== upgrade 5: guide, local ads, adventures, mascot ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:var(--s3) 0}
+.tabs button{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:600 .9rem var(--body);padding:.5rem 1rem;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand)}
+.panel{display:none}.panel.on{display:block}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.gcard{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:var(--s3);display:flex;flex-direction:column;gap:.5rem}
+.gcard .st{font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.gcard h3{font-size:1.15rem}
+.gcard p,.gcard li{color:var(--muted);font-size:.95rem}
+.gcard ul{margin:0;padding-left:1.1rem;display:grid;gap:.25rem}
+.gcard a.more{margin-top:auto;padding-top:.4rem;font-weight:600;color:var(--fg);text-decoration:none}
+.gcard a.more:hover{color:var(--brand)}
+.gnote{color:var(--muted);font-size:.85rem;margin-top:var(--s2)}
+.op{display:flex;gap:var(--s2);align-items:center;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:var(--s2) var(--s3);margin-top:var(--s3)}
+.op svg{width:64px;height:64px;flex:none}
+.op b{font-family:var(--display)}
+.op p{color:var(--muted);font-size:.95rem}
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.ad{position:relative;border:1px dashed #3a3a3a;border-radius:18px;padding:var(--s3);background:linear-gradient(160deg,#151515,#0b0b0b);display:flex;flex-direction:column;gap:.5rem;min-height:200px}
+.ad .adslot{font:500 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ad h3{font-size:1.2rem}
+.ad p{color:var(--muted);font-size:.92rem}
+.ad .btn{margin-top:auto;align-self:flex-start}
+.adv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.adv button{text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);padding:var(--s3);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:.4rem;min-height:150px;transition:border-color .15s}
+.adv button:hover,.adv button[aria-pressed=true]{border-color:var(--brand)}
+.adv b{font:800 1.1rem/1.15 var(--display)}
+.adv span{color:var(--muted);font-size:.9rem}
+.adv em{margin-top:auto;font-style:normal;font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+@media (max-width:900px){.gcards,.ads{grid-template-columns:1fr 1fr}.adv{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.gcards,.ads,.adv{grid-template-columns:1fr}.op{align-items:flex-start}}
+</style>
+<style>
+/* ===== upgrade 6: promo carousel, sponsors, merch mockups ===== */
+.promo{position:relative;margin-top:var(--s4)}
+.promo .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:0;border-radius:22px;border:1px solid var(--line);scrollbar-width:none}
+.promo .track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:var(--s3);padding:clamp(22px,4vw,48px);min-height:320px;text-decoration:none;color:var(--fg);position:relative;overflow:hidden}
+.slide .k{font:500 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.slide h3{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.02;margin:.5rem 0 .6rem}
+.slide p{opacity:.85;max-width:46ch}
+.slide .go{display:inline-flex;margin-top:var(--s3);font-weight:700;border-radius:999px;padding:.75rem 1.2rem;background:#fff;color:#070707}
+.slide .art{display:grid;place-items:center}
+.slide .art svg{width:min(100%,300px);height:auto}
+.s-shop{background:radial-gradient(circle at 80% 40%,rgba(227,18,11,.55),transparent 55%),#0b0b0b}
+.s-tide{background:linear-gradient(135deg,#06283d 0%,#0a4a6e 55%,#0f6b8f 100%)}
+.s-gill{background:linear-gradient(135deg,#0d1b2a,#1b3a5b)}
+.s-boat{background:linear-gradient(135deg,#0b2545,#13315c 60%,#e3120b 160%)}
+.s-power{background:linear-gradient(135deg,#0b3d2e,#14532d)}
+.s-ad{background:repeating-linear-gradient(45deg,#121212 0 14px,#161616 14px 28px)}
+.sp{position:absolute;top:14px;right:16px;font:500 .65rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35rem .6rem}
+.pctl{display:flex;align-items:center;gap:.6rem;justify-content:center;margin-top:var(--s2)}
+.pctl button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;font:600 .9rem var(--body)}
+.dots{display:flex;gap:.4rem}
+.dots button{min-width:10px;min-height:10px;width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#3a3a3a}
+.dots button[aria-current=true]{background:var(--brand);width:26px;border-radius:99px}
+.spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s2)}
+.spon{border:1px solid var(--line);border-radius:18px;padding:var(--s3);display:flex;flex-direction:column;gap:.45rem;text-decoration:none;color:var(--fg);min-height:190px;position:relative;transition:transform .15s,border-color .15s}
+.spon:hover{transform:translateY(-3px);border-color:var(--brand)}
+.spon .adslot{font:500 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.spon h3{font-size:1.25rem}
+.spon p{opacity:.85;font-size:.92rem}
+.spon .cta2{margin-top:auto;font-weight:700}
+.g1{background:linear-gradient(150deg,#0d1b2a,#1b3a5b)}.g2{background:linear-gradient(150deg,#0b2545,#24477a)}.g3{background:linear-gradient(150deg,#0b3d2e,#166534)}
+.g4{background:linear-gradient(150deg,#3b0a0a,#7f1d1d)}.g5{background:linear-gradient(150deg,#1e1b4b,#3730a3)}.g6{background:linear-gradient(150deg,#1f2937,#374151)}
+.prod .art svg.mock{width:auto;max-width:66%;height:78%;stroke:none}
+nav{gap:.95rem!important}nav a{font-size:.86rem!important;white-space:nowrap}
+@media (max-width:1180px){nav a[href='#adventures'],nav a[href='#channels']{display:none}}
+@media (max-width:760px){.slide{grid-template-columns:1fr;min-height:0}.slide .art svg{width:170px}}
+@media (max-width:900px){.spons{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.spons{grid-template-columns:1fr}}
+</style>
+<style>
+.prod .price{font:800 1.25rem/1 var(--display);color:#fff}
+.prod .amz{display:block;margin-top:.35rem;font:500 .72rem var(--mono);color:var(--muted)}
+.launch{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:var(--s2);font:600 1rem var(--body)}
+.launch .cd{font:500 1rem var(--mono);color:var(--brand)}
+</style>
+<style>
+.prod .art.photo{position:relative;background:#fff;padding:0;overflow:hidden}
+.prod .art.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .art.photo .xb{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:.35rem;background:#070707;color:#fff;font:800 .7rem/1 var(--display);letter-spacing:.12em;padding:.4rem .6rem .4rem .45rem;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.prod .art.photo .xb b{color:var(--brand);font-style:italic;font-size:1rem;line-height:1}
+.prod .art.photo .smp{position:absolute;right:8px;top:8px;font:500 .6rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(7,7,7,.75);color:#fff;border-radius:999px;padding:.3rem .5rem}
+</style>
+<style>
+.prod .art.photo .ph{position:absolute;left:0;right:0;top:50%;aspect-ratio:1;margin-top:-50%}
+.prod .art.photo .ph img{width:100%;height:100%;object-fit:cover}
+.prod .art.photo .pm{position:absolute;display:block;line-height:0;pointer-events:none}
+.prod .art.photo .pm svg{width:100%;height:auto;display:block}
+.prod .art.photo .pm.md{mix-blend-mode:multiply;opacity:.88}
+.prod .art.photo .pm.ml{opacity:.92;filter:drop-shadow(0 0 1px rgba(0,0,0,.25))}
+.prod .art.photo .pt{position:absolute;display:block;border-radius:6px}
+.prod .art.photo .xb{background:rgba(7,7,7,.82);padding:.35rem .55rem;width:96px}
+.prod .art.photo .xb svg{width:100%;height:auto;display:block}
+</style>
+<style>
+.alogo{display:block;background:#fff;border-radius:10px;padding:6px 10px;object-fit:contain;height:46px;max-width:170px;margin-bottom:.5rem}
+.alogo.sm{height:34px;max-width:130px;padding:4px 8px}
+.slide .alw{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,32px);z-index:2}
+.slide .alw .alogo{height:64px;max-width:220px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.partners{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:var(--s3) 0}
+.partners a{background:#fff;border-radius:12px;padding:10px 16px;display:grid;place-items:center;height:64px;min-width:140px;transition:transform .15s}
+.partners a:hover{transform:translateY(-2px)}
+.partners img{max-height:44px;max-width:150px;object-fit:contain}
+</style>
+<style>.prod .art.brandart{background:radial-gradient(circle at 50% 40%,#1d2a4a,#070707 70%)}.prod .art.brandart .bw{width:62%}.prod .art.brandart svg{width:100%;height:auto;display:block}</style><style>
+.ph-art{width:100%}
+.acol{display:grid;gap:8px;width:100%;position:relative;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:16/10}
+.acol.n2{grid-template-columns:1.35fr 1fr;grid-template-rows:1fr}
+.acol.one{grid-template-columns:1fr;aspect-ratio:16/9}
+.acol .ti{background:#fff;border-radius:14px;overflow:hidden;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.acol .ti.big{grid-row:1/3}
+.acol.n2 .ti.big{grid-row:auto}
+.acol .ti img{width:100%;height:100%;display:block;padding:0}
+.acol .ti img[style*=contain]{padding:8%}
+.acol .lg{position:absolute;left:10px;bottom:10px}
+.acol .alogo.in{margin:0;height:40px;max-width:140px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.acol .brandlg{background:rgba(7,7,7,.85);border-radius:10px;padding:8px 12px;width:150px}
+.acol .brandlg svg{width:100%;height:auto;display:block}
+.acol .logo-only{display:grid;place-items:center}.acol .logo-only img{height:70px;width:auto}
+.astrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.2rem 0 .4rem}
+.astrip .ti{background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:1;display:block}
+.astrip .ti img{width:100%;height:100%;display:block}
+.astrip .ti img[style*=contain]{padding:8%}
+.pick .pth{display:block;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:16/10;margin-bottom:.5rem}
+.pick .pth img{width:100%;height:100%;display:block}
+.pick .pth img[style*=contain]{padding:6%}
+.pick{display:flex;flex-direction:column}
+@media (min-width:760px){.slide{grid-template-columns:1.1fr 1fr}}
+/* printed-look brand marks */
+.prod .art.photo .pm.ml{mix-blend-mode:normal;opacity:.96;filter:none}
+.prod .art.photo .pm.md{mix-blend-mode:multiply;opacity:.95;filter:none}
+</style>
+<style>.s-dji{background:linear-gradient(135deg,#0b0b0b,#2b2f36)}.gdji{background:linear-gradient(150deg,#101114,#2b2f36)}</style><style>.prod .art.photo .newb{position:absolute;right:8px;top:8px;background:var(--brand);color:#fff;font:700 .62rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:.32rem .55rem}</style><style>
+.pillars-line{font:600 .8rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:.2rem 0 .8rem}
+.series{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
+@media (max-width:760px){.series{grid-template-columns:1fr}}
+.serie{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:.6rem;min-height:300px;transition:transform .15s,border-color .15s}
+.serie:hover{transform:translateY(-3px);border-color:var(--brand)}
+.serie.s1{background:linear-gradient(140deg,#06243d,#0b4f6c 60%,#0f766e)}
+.serie.s2{background:linear-gradient(140deg,#1a0b07,#5c1a0b 60%,#b45309)}
+.serie .sn{font:800 3.2rem/1 var(--display);opacity:.25}
+.serie .sk{font:600 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fecaca}
+.serie h3{font:800 clamp(1.4rem,2.6vw,2rem)/1.15 var(--display);margin:0;max-width:22ch}
+.serie p{opacity:.85;margin:0;max-width:44ch}
+.serie .beats{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.3rem 0 0;counter-reset:b}
+.serie .beats li{counter-increment:b;font:600 .78rem/1 var(--mono);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.4rem .65rem}
+.serie .beats li::before{content:counter(b) " · ";opacity:.6}
+.serie .sgo{margin-top:auto;font-weight:700}
+.serie .sic{position:absolute;right:-10px;bottom:-14px;width:150px;opacity:.12;color:#fff}
+.serie .sic svg{width:100%;height:auto;display:block}
+.next-up{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:var(--s2);padding:18px 22px;border:1px dashed var(--line);border-radius:16px}
+.next-up>span:nth-child(2){flex:1;min-width:220px}
+
+.slot .countdown,.pillar .n,.tide .now,.prod .cat,.gcard .st,.adv em,.launch .cd,.pillars-line{color:var(--reef)}
+.dots{gap:0!important}.dots button{box-sizing:content-box!important;background-clip:content-box!important;padding:7px!important}
+.dots button[aria-current=true]{width:26px}
+
+.vote-sec{padding-block:var(--s3) 0}
+.vote{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);background:#0e0e0e}
+.vote h2{margin:.3rem 0 1rem}
+.vopts{display:grid;gap:.6rem}
+.vopt{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.3rem 1rem;text-align:left;border:1px solid var(--line);border-radius:14px;background:#141414;color:#fff;padding:.85rem 1rem;font:600 1rem var(--body);cursor:pointer;transition:border-color .15s}
+.vopt:hover{border-color:var(--brand)}
+.vopt .vbar{grid-column:1/-1;height:6px;border-radius:99px;background:#222;overflow:hidden;display:none}
+.vopt .vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--reef));transition:width .6s}
+.vopt .vp{font:600 .9rem var(--mono);color:var(--reef)}
+.vote.voted .vbar{display:block}.vote.voted .vopt{cursor:default}
+.vopt.mine{border-color:var(--reef)}
+.vmsg{margin:.8rem 0 0;color:var(--muted);font-size:.9rem}
+
+.nl-sec{padding-block:var(--s3)}
+.nl{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s3);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);background:linear-gradient(135deg,rgba(227,18,11,.16),#0d0d0d 60%)}
+.nl h2{margin:.3rem 0 .4rem}.nl p{margin:0;color:#cfcfcf}
+.nlf{display:flex;flex-wrap:wrap;gap:.6rem}.nlf input{flex:1;min-width:200px;padding:.85rem 1rem;border-radius:999px;border:1px solid var(--line);background:#0a0a0a;color:#fff;font:500 1rem var(--body)}
+.nlf .nlok{flex-basis:100%;color:#7be07b;font-weight:600}
+@media (max-width:760px){.nl{grid-template-columns:1fr}}
+
+/* ---- v19 navigation ---- */
+header .bar{gap:1rem}
+.nv{margin-left:auto;display:block!important}
+.nv-list{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.nv-list>li{position:relative;display:flex;align-items:center}
+.nv-top{display:block;padding:.55rem .7rem;border-radius:999px;text-decoration:none;font:700 .9rem/1 var(--display);color:#e6e6e6;letter-spacing:.01em;white-space:nowrap}
+.nv-top:hover,.nv-list>li:focus-within>.nv-top{color:#fff;background:#151515}
+.nv-caret{display:none}
+.nv-list .nv-sub{position:absolute;top:calc(100% + 6px);left:0;min-width:230px;list-style:none;margin:0;padding:.45rem;background:#0d0d0d;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s;z-index:20}
+.nv-list>li.has-sub:hover>.nv-sub,.nv-list>li.has-sub:focus-within>.nv-sub{opacity:1;visibility:visible;transform:none}
+.nv-sub a{display:block;padding:.6rem .75rem;border-radius:9px;text-decoration:none;color:#d6d6d6;font-weight:600;font-size:.9rem}
+.nv-sub a:hover,.nv-sub a:focus{background:#1a1a1a;color:#fff}
+.nv-burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#0d0d0d;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.nv-burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.nv-burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nv-burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.nv-burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nv-drawer{border-top:1px solid var(--line);background:#070707;max-height:calc(100dvh - 64px);overflow:auto;padding:.5rem 16px 1.2rem}
+.nv-mlist{list-style:none;margin:0;padding:0}
+.nv-mlist>li{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #1a1a1a}
+.nv-mlist .nv-top{flex:1;padding:1rem .25rem;font-size:1.05rem;border-radius:0;background:none!important}
+.nv-mlist .nv-caret{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+.nv-mlist .nv-caret svg{width:14px;transition:transform .2s}
+.nv-mlist .nv-caret[aria-expanded=true] svg{transform:rotate(180deg)}
+.nv-mlist .nv-sub{flex-basis:100%;list-style:none;margin:0 0 .6rem;padding:0 0 0 .5rem;display:none}
+.nv-mlist .nv-sub.open{display:block}
+.nv-mlist .nv-sub a{padding:.7rem .5rem}
+.nv-dcta{display:grid;gap:.6rem;margin-top:1rem}
+.nv-dcta .btn{justify-content:center}
+@media (max-width:1100px){.nv-top{padding:.5rem .5rem;font-size:.85rem}}
+@media (max-width:960px){.nv{display:none!important}.nv-burger{display:flex}header .toggle{margin-left:.25rem}}
+@media (min-width:961px){.nv-drawer{display:none!important}}
+html.nv-open{overflow:hidden}
+.nv-drawer nav{display:block!important}
+nav.nv .nv-sub a,.nv-drawer .nv-sub a{display:block!important}
+.mobile-cta{flex-wrap:nowrap!important;gap:.35rem!important}
+.mobile-cta a{flex:1 1 0!important;min-width:0;white-space:nowrap;font-size:.8rem!important;padding:.65rem .25rem!important}
+
+/* ---- v20 cinematic hero ---- */
+.hero-cine{position:relative;isolation:isolate;overflow:hidden}
+@media(min-width:861px){.hero-cine .hero{align-items:start}.hero-cine .hero .frame{margin-top:var(--s3)}}
+.hero-cine::before{content:"";position:absolute;inset:0;z-index:-2;background:url(data:image/webp;base64,UklGRngGAABXRUJQVlA4IGwGAABQHACdASpgAEUAPrVGnEonI6KhrfndKOAWiWUAxnTejfxkfeXfD5yQd7SOpzv7mCIAu7A+d82NJ20Iefm1BrlotSrf9T84eNdsFesZF5ErSyNMVA6t/kHWITajotyGp9eSdpqpuYRHdO8atmONerKv5qDY7fy/JJrw6vxHW5V1n95aTgEjs8xeH7UZF0EUCNlGrqVM85qZ0c8vStlxiYHx3Ae6FarYi9mk/RYh0tVhH02XaV+PMfGCiMxDIe6OhPcre8QcoEDjE1/dC7kIXiQkjXhDttwSQ/YKurqsMSEp/6WejZKShXR1kUkAAP7vy4UcUehuciEGbSdDpXM1fMVZRW629y1qAqJ8S+WFc+yzT9g6/2qYydPH7oi8UwnunNScibHh8Eag6Psn51k9AcHdru+jty52uLbP54jre0uoLLR7Iz168FZqCXXmLoOCMI9KWycIZk/aO9GlaElr6hmtU4aKQXfR98OidSj27DEA1pvPaSD58WGakhgWMvkjzDpCcIvG5mEHy1FihzGqrBlx6pRWjyEZ+mGgonwiJj3eTnkdVVSuHPtzb8b3s3t4gs6Ye8t+70C/XqTD44P9y7Z3I+tSt8tOxLzrOQw47atTTLJvM5bmTP7/Tp/M8njXXIgWXHT+NyVXtCtL0R9pIWueBXf2meqAWx68lnCTBHLEYkm+WV4WTX058PIocn6hgOtmk+9tUg6iIjWrhBIunp0D25OUy9VHhxBQ+IjooDpG+UyGfdNuYh+VVBUxs1BXpnu6RLC6z7z5frc3stKZDEfv4qqRyfpBEFBPwv0zjYLgy7sVdvw6rP0PEIdnG0KNkLjeTbgG6wXy7LoaDbhuKOatP8pRH6DzKit01Ty2mw4K4zioguIq/mmokndlY3A8UI5+l2/3ep3T+3zCWGs7kOphkzRXhemR2PW34hax9heVZaI5u13hAnw34BZMgOVpq3A42GPqPjlxh8TTLyWmV/g/m4MdqbuZlfAS2oIDZoQhnXJ7mc5c8sk3oX7SphPhkHtvSzEQvFUzXAaJ1i7nfqQbgMsvInml4SLqLdpA5je9HKQH5iZvnNjmN7phHDgFC0HbmU4gy/NLbuTKSFa90xpxZSvKHdU8HNnoIbBjt+QFTvNZGFCHjq3Rzx4KGfNEN7OPIoZvYooeOOoTCsNt/uqlA9A+/3QeCa9fXUV8IZRpkTonoRjw4IRr2keC25sbUuimsmQX8Hvi1f1TvidMgFW/g/mGJBIT8gw75bEzBxdusHDcQ+z5RDJpR9V++2SAVBB139qJ7fCKc2TvSWutrSv+r3LqYqHf6k2vcf9K383mhkcLhQsd5Oubp/pj725uID+k5NMPnprBzT1VKRoD6Hqt+LOe3OHccbCZ1zITNQwTe+aY9VP2fcXx3bGBzkKrpR1kQdi8nnHLiopDy8lJnLbhdlBp13B9x0wvG8eGYDiQ6UCXG/mnyoP4n2PGGOaN7h4CbDAIcA3eglThnWxLg8rf9zy9vdn97OGmpqSVRZJjhZfG3IfQ1XYe68yrpDvF/0hH3xoLlK7zJB/dGs5IiQAaaHcPW6LnEoyAafp+lgLsoK0LLwE9YncAp1iWiOQynztTBZ0KrJe1c0Cj1WoUddR4f3NvhKd77/XRQnpnmqGzMAaFNxTp0qmenEcnTD8Yc5D2hRiEhGmbmPeOvAAv/fF67oHDVzZANx9bWcjLIvNQGGO/BgoUXizHJoXfKojzSeEJwAA8F9FD/jLSxeZ3to8D8B70dwO1GnsqqH8Dcn1kNSZkWZzhjJZbIrymnYQHucZYk1x7dE3AqcmAYine0xHjv1heyqHTFODRw8+BkgzpnBuLWrYM3M+i6TCT5paAh1+wpfRPgBocL9KJxk3u9Fxq73RdeVG4it0jJTcPmiNw2NjlWZyoZOc2fDq7C/2jUtV9VylhyHqvRQxUafkyrhCXnuvQhn59w7N5AWJSl7yWHQxIY3Et7SC3ivj5OlUDfEbY40ZHOUPvIm/ACusXDU72AMlo0Qt007xsZR39IsFsuM+hB1ISpV0L36rIQ/Ke7rsjArVp/bM2v3zycrpvJju5cLG4QSW1VountTvFjc/b2zb9sUDtOptZqXVx2DLHYukIM9ybex0qkPMxn3FrPqyY9SoCu3IAC2RxZteH0iGcgfA2qmHvbcTwEHTeuD8WQKdbZ19fABq6oXjgAAA=) center 40%/cover no-repeat;opacity:.16;filter:blur(3px) saturate(.7) contrast(1.1);transform:scale(1.04)}
+.hero-cine::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 40%,rgba(227,18,11,.22),transparent 55%),linear-gradient(180deg,rgba(7,7,7,.35),#070707 92%)}
+.cine-bars{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000 0 0) top/100% 10px no-repeat,linear-gradient(#000 0 0) bottom/100% 10px no-repeat;opacity:.6}
+.roles{margin:.35rem 0 0;font:700 .78rem/1.5 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#cfcfcf}
+.nowon{margin:1.1rem 0 .4rem}
+.nowon-k{display:block;font:700 .72rem/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--reef);margin-bottom:.55rem}
+.nowon-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;max-width:560px}
+.nowon-ep{display:block;text-decoration:none;color:#e6e6e6;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d0d0d;transition:transform .2s,border-color .2s}
+.nowon-ep:hover{transform:translateY(-2px);border-color:var(--brand)}
+.nowon-ep img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.nowon-t{display:block;padding:.35rem .45rem;font-size:.72rem;line-height:1.25}
+.nowon-t b{color:var(--reef)}
+@media (prefers-reduced-motion:reduce){.nowon-ep{transition:none}}
+/* ---- v20 hub + page heads ---- */
+.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.hub a{display:flex;flex-direction:column;gap:.35rem;min-height:170px;padding:1.2rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#141414,#0b0b0b);text-decoration:none;color:#fff;transition:border-color .2s,transform .2s}
+.hub a:hover{border-color:var(--brand);transform:translateY(-3px)}
+.hub .hk{font:700 .72rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--reef)}
+.hub h3{margin:.2rem 0;font:800 1.35rem/1.1 var(--display)}
+.hub p{margin:0;color:#bdbdbd;font-size:.92rem}
+.hub .go{margin-top:auto;color:var(--reef);font-weight:700}
+@media (max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.hub{grid-template-columns:1fr}}
+.phead{padding-top:clamp(40px,7vw,80px);padding-bottom:10px}
+.phead h1{font:900 clamp(2.2rem,6vw,4rem)/1 var(--display);margin:.4rem 0 .6rem}
+.phead p{max-width:62ch;color:#cfcfcf}
+.crumbs{font-size:.85rem;color:#9a9a9a}.crumbs a{color:#cfcfcf}
+</style>
+<meta property="og:image" content="https://mannyxgoat.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manny X · Real life. No limits. · Vida real. Sin límites.">
+<meta name="twitter:image" content="https://mannyxgoat.com/og.jpg">
+<link rel="apple-touch-icon" href="/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manny X","alternateName":"MannyXGoat","url":"https://mannyxgoat.com/","inLanguage":["en","es"],"publisher":{"@type":"Person","name":"Manny Lopez","alternateName":"Manny X"}}</script>
+<script>(function(){var m={"reels": "/watch", "music": "/watch", "channels": "/watch", "proj-boat": "/projects", "start": "/projects", "projects": "/projects", "advGo": "/projects", "adventures": "/projects", "shopCd": "/shop", "products": "/shop", "shop": "/shop", "vote": "/crew", "crew": "/crew"},h=location.hash.slice(1);if(m[h])location.replace(m[h]+'#'+h);})();</script>
+<style>picture{display:contents}</style>
+<script>(function(){
+var GA='G-QEQ5DX87PJ',ON=GA.indexOf('G-')===0,L=document.documentElement;
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+var EU=['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'];
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted',wait_for_update:500});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:EU});
+var saved=null;try{saved=localStorage.getItem('mx-consent')}catch(e){}
+if(navigator.globalPrivacyControl&&!saved)saved='denied';
+if(saved)gtag('consent','update',{analytics_storage:saved});
+gtag('js',new Date());
+if(ON)gtag('config',GA,{anonymize_ip:true});
+function load(){if(!ON||window._mxga)return;window._mxga=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s)}
+addEventListener('load',function(){if(window.requestIdleCallback)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1500)});
+['pointerdown','keydown','scroll'].forEach(function(t){addEventListener(t,load,{once:true,passive:true})});
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+window.mxEvent=ev;
+/* consent banner (Europe time zones without a saved choice) + footer link for everyone */
+function es(){return L.classList.contains('lang-es')}
+function setC(v){try{localStorage.setItem('mx-consent',v)}catch(e){}gtag('consent','update',{analytics_storage:v});var b=document.getElementById('mx-cc');if(b)b.remove()}
+function banner(){if(document.getElementById('mx-cc'))return;var d=document.createElement('div');d.id='mx-cc';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+d.innerHTML='<p><span data-en>I use Google Analytics cookies to see which videos and projects you like. No ads, no selling your data.</span><span data-es>Uso cookies de Google Analytics para saber qué videos y proyectos te gustan. Sin anuncios y sin vender tus datos.</span> <a href="/privacy#cookies"><span data-en>Details</span><span data-es>Detalles</span></a></p><div><button type="button" data-v="denied"><span data-en>Reject</span><span data-es>Rechazar</span></button><button type="button" data-v="granted" class="ok"><span data-en>Accept</span><span data-es>Aceptar</span></button></div>';
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setC(b.getAttribute('data-v'))});document.body.appendChild(d)}
+window.mxCookieSettings=banner;
+document.addEventListener('DOMContentLoaded',function(){
+ var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ if(!saved&&/^Europe\//.test(tz))banner();
+ document.querySelectorAll('footer .wrap').forEach(function(f){var a=document.createElement('a');a.href='#cookies';a.className='mx-cc-link';a.innerHTML='<span data-en>Cookie settings</span><span data-es>Preferencias de cookies</span>';a.addEventListener('click',function(e){e.preventDefault();banner()});f.appendChild(document.createTextNode(' · '));f.appendChild(a)});
+ var p=location.pathname.replace(/\/$/,'')||'/',PR={'/sea-ray':'001 Sea Ray','/auction-car':'002 Auction car','/brands':'003 RAZKOR · WOLFKOR · OHMKOR','/episodes':'004 Episodes','/projects':'All projects'};
+ if(PR[p])ev('project_view',{project_name:PR[p]});
+ if(/[?&]subscribed=1/.test(location.search))ev('sign_up',{method:'x_crew_newsletter'});
+ document.querySelectorAll('form[action*="kit.com"]').forEach(function(f){f.addEventListener('submit',function(){ev('generate_lead',{form_name:'x_crew_newsletter'})})});
+});
+document.addEventListener('click',function(e){var a=e.target.closest('a,button'),pr=e.target.closest('.prod');if(pr)ev('product_interaction',{action:'click',item_name:((pr.querySelector('h3,.name,b')||{}).innerText||'').slice(0,80),item_category:pr.getAttribute('data-cat')||''});if(!a)return;var h=a.href||'',t=((a.innerText||a.getAttribute('aria-label')||'').trim()).slice(0,80);
+ if(a.id==='playBtn')ev('video_start_click',{video_title:'Latest uploads (playlist)',video_provider:'youtube'});
+ if(/youtube\.com|youtu\.be/.test(h)){ev('youtube_click',{link_url:h,link_text:t});if(/watch\?v=|youtu\.be\//.test(h))ev('video_click',{link_url:h,video_title:t})}
+ var m=h.match(/https?:\/\/(?:www\.)?(amazon\.com|amzn\.to|awin1\.com|click\.dji\.com|expedia\.com\/shop)/);
+ if(m||/sponsored/.test(a.getAttribute('rel')||''))ev('affiliate_click',{link_url:h,merchant:m?m[1]:(a.hostname||''),link_text:t});
+ if(/^mailto:/.test(h)||/media-kit\.pdf/.test(h)||a.closest('#work'))ev('collab_request',{method:/^mailto:/.test(h)?'email':/media-kit/.test(h)?'media_kit':'link',link_url:h});
+ if(a.matches('.cats button'))ev('product_interaction',{action:'filter',item_category:a.getAttribute('data-c')||''});
+},true);
+})();
+</script>
+<style>#mx-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:720px;margin:0 auto;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(13,13,13,.96);color:var(--fg);font:500 .88rem/1.45 var(--body);box-shadow:0 18px 40px rgba(0,0,0,.6)}#mx-cc p{margin:0;flex:1 1 320px}#mx-cc a{color:var(--reef)}#mx-cc div{display:flex;gap:.5rem}#mx-cc button{min-height:40px;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);background:#0d0d0d;color:#fff;font:700 .85rem var(--body);cursor:pointer}#mx-cc button.ok{background:var(--brand);border-color:var(--brand)}@media(max-width:860px){#mx-cc{bottom:86px}}.mx-cc-link{color:inherit}</style>
+<style>.phead{padding-top:clamp(40px,7vw,80px);padding-bottom:10px}.phead h1{font:900 clamp(2.2rem,6vw,4rem)/1 var(--display);margin:.4rem 0 .6rem}.phead p{max-width:62ch;color:#cfcfcf}.crumbs{font-size:.85rem;color:#9a9a9a}.crumbs a{color:#cfcfcf}</style><style id="mx-v23">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}}@media (max-width:900px){body{padding-bottom:88px}}</style><noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript></head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo notranslate" href="#top">Manny <b>X</b></a>
+    <nav class="nv" aria-label="Main"><ul class="nv-list"><li><a class="nv-top" href="/"><span data-en="">Home</span><span data-es="">Inicio</span></a></li><li class="has-sub"><a class="nv-top" href="/watch"><span data-en="">Watch</span><span data-es="">Ver</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="d-sub-watch" aria-label="Open watch menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="d-sub-watch"><li><a href="/watch#watch"><span data-en="">Latest video</span><span data-es="">Último video</span></a></li><li><a href="/watch#series"><span data-en="">Episode calendar</span><span data-es="">Calendario de episodios</span></a></li><li><a href="/watch#reels">Reels</a></li><li><a href="/watch#music"><span data-en="">Music</span><span data-es="">Música</span></a></li><li><a href="/watch#channels"><span data-en="">Channels</span><span data-es="">Canales</span></a></li></ul></li><li class="has-sub"><a class="nv-top" href="/projects"><span data-en="">Projects</span><span data-es="">Proyectos</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="d-sub-projects" aria-label="Open projects menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="d-sub-projects"><li><a href="/sea-ray"><span data-en="">Project 001 · Sea Ray</span><span data-es="">Proyecto 001 · Sea Ray</span></a></li><li><a href="/projects#projects"><span data-en="">All projects</span><span data-es="">Todos los proyectos</span></a></li><li><a href="/projects#adventures"><span data-en="">Next adventures</span><span data-es="">Próximas aventuras</span></a></li><li><a href="/crew#vote"><span data-en="">Vote the next episode</span><span data-es="">Vota el próximo episodio</span></a></li></ul></li><li class="has-sub"><a class="nv-top" href="/explore"><span data-en="">Explore</span><span data-es="">Explora</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="d-sub-explore" aria-label="Open explore menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="d-sub-explore"><li><a href="/explore#travel"><span data-en="">Travel</span><span data-es="">Viajes</span></a></li><li><a href="/explore#gear"><span data-en="">Gear I use</span><span data-es="">Mi equipo</span></a></li><li><a href="/explore#toolkit"><span data-en="">Boat day toolkit</span><span data-es="">Kit para el bote</span></a></li><li><a href="/explore#guide"><span data-en="">Boat &amp; fish guide</span><span data-es="">Guía de bote y pesca</span></a></li></ul></li><li class="has-sub"><a class="nv-top" href="/shop"><span data-en="">Shop</span><span data-es="">Tienda</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="d-sub-shop" aria-label="Open shop menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="d-sub-shop"><li><a href="https://shop.mannyxgoat.com/">Manny X · RAZKOR · WOLFKOR · OHMKOR</a></li><li><a href="/work-with-me#local"><span data-en="">Partners</span><span data-es="">Socios</span></a></li><li><a href="#work"><span data-en="">Work with me</span><span data-es="">Trabaja conmigo</span></a></li><li><a href="/media-kit.pdf">Media kit</a></li></ul></li><li class="has-sub"><a class="nv-top" href="/crew">X Crew</a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="d-sub-crew" aria-label="Open crew menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="d-sub-crew"><li><a href="/crew#newsletter"><span data-en="">Join the newsletter</span><span data-es="">Únete a la newsletter</span></a></li><li><a href="/crew#crew"><span data-en="">The crew</span><span data-es="">El crew</span></a></li><li><a href="/crew#vote"><span data-en="">Polls</span><span data-es="">Votaciones</span></a></li><li><a href="/about"><span data-en="">About Manny</span><span data-es="">Sobre Manny</span></a></li></ul></li></ul></nav><button class="nv-burger" type="button" aria-expanded="false" aria-controls="nv-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    <label class="sr" style="position:absolute;left:-9999px" for="langsel">Language</label><select id="langsel" class="langsel notranslate" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option></select>
+    <div class="toggle notranslate" role="group" aria-label="Language">
+      <button id="btn-en" type="button" aria-pressed="true">EN</button>
+      <button id="btn-es" type="button" aria-pressed="false">ES</button>
+    </div>
+  </div>
+<div class="nv-drawer" id="nv-drawer" hidden><nav aria-label="Main mobile"><ul class="nv-mlist"><li><a class="nv-top" href="/"><span data-en="">Home</span><span data-es="">Inicio</span></a></li><li class="has-sub"><a class="nv-top" href="/watch"><span data-en="">Watch</span><span data-es="">Ver</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="m-sub-watch" aria-label="Open watch menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="m-sub-watch"><li><a href="/watch#watch"><span data-en="">Latest video</span><span data-es="">Último video</span></a></li><li><a href="/watch#series"><span data-en="">Episode calendar</span><span data-es="">Calendario de episodios</span></a></li><li><a href="/watch#reels">Reels</a></li><li><a href="/watch#music"><span data-en="">Music</span><span data-es="">Música</span></a></li><li><a href="/watch#channels"><span data-en="">Channels</span><span data-es="">Canales</span></a></li></ul></li><li class="has-sub"><a class="nv-top" href="/projects"><span data-en="">Projects</span><span data-es="">Proyectos</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="m-sub-projects" aria-label="Open projects menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="m-sub-projects"><li><a href="/sea-ray"><span data-en="">Project 001 · Sea Ray</span><span data-es="">Proyecto 001 · Sea Ray</span></a></li><li><a href="/projects#projects"><span data-en="">All projects</span><span data-es="">Todos los proyectos</span></a></li><li><a href="/projects#adventures"><span data-en="">Next adventures</span><span data-es="">Próximas aventuras</span></a></li><li><a href="/crew#vote"><span data-en="">Vote the next episode</span><span data-es="">Vota el próximo episodio</span></a></li></ul></li><li class="has-sub"><a class="nv-top" href="/explore"><span data-en="">Explore</span><span data-es="">Explora</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="m-sub-explore" aria-label="Open explore menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="m-sub-explore"><li><a href="/explore#travel"><span data-en="">Travel</span><span data-es="">Viajes</span></a></li><li><a href="/explore#gear"><span data-en="">Gear I use</span><span data-es="">Mi equipo</span></a></li><li><a href="/explore#toolkit"><span data-en="">Boat day toolkit</span><span data-es="">Kit para el bote</span></a></li><li><a href="/explore#guide"><span data-en="">Boat &amp; fish guide</span><span data-es="">Guía de bote y pesca</span></a></li></ul></li><li class="has-sub"><a class="nv-top" href="/shop"><span data-en="">Shop</span><span data-es="">Tienda</span></a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="m-sub-shop" aria-label="Open shop menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="m-sub-shop"><li><a href="https://shop.mannyxgoat.com/">Manny X · RAZKOR · WOLFKOR · OHMKOR</a></li><li><a href="/work-with-me#local"><span data-en="">Partners</span><span data-es="">Socios</span></a></li><li><a href="#work"><span data-en="">Work with me</span><span data-es="">Trabaja conmigo</span></a></li><li><a href="/media-kit.pdf">Media kit</a></li></ul></li><li class="has-sub"><a class="nv-top" href="/crew">X Crew</a><button class="nv-caret" type="button" aria-expanded="false" aria-controls="m-sub-crew" aria-label="Open crew menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="nv-sub" id="m-sub-crew"><li><a href="/crew#newsletter"><span data-en="">Join the newsletter</span><span data-es="">Únete a la newsletter</span></a></li><li><a href="/crew#crew"><span data-en="">The crew</span><span data-es="">El crew</span></a></li><li><a href="/crew#vote"><span data-en="">Polls</span><span data-es="">Votaciones</span></a></li><li><a href="/about"><span data-en="">About Manny</span><span data-es="">Sobre Manny</span></a></li></ul></li></ul></nav><div class="nv-dcta"><a class="btn primary" href="https://www.youtube.com/@MannyXGoat/videos" target="_blank" rel="noopener"><span data-en="">▶ Watch latest video</span><span data-es="">▶ Ver el último video</span></a><a class="btn" href="/crew#newsletter"><span data-en="">Join X Crew</span><span data-es="">Únete al X Crew</span></a></div></div>
+</header>
+
+<main id="top"><div class="wrap phead"><p class="crumbs"><a href="/"><span data-en="">Home</span><span data-es="">Inicio</span></a> · <span data-en="">Explore</span><span data-es="">Explora</span></p><h1><span data-en="">Explore the Manny X universe</span><span data-es="">Explora el universo Manny X</span></h1><p><span data-en="">Travel, the gear I shoot with, free boat-day tools and a fishing, boating and camping guide for NJ and NY.</span><span data-es="">Viajes, el equipo con el que grabo, herramientas gratis para el día de bote y una guía de pesca, navegación y camping para NJ y NY.</span></p></div><section id="travel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label"><span data-en="">Travel Shop on Expedia</span><span data-es="">Travel Shop en Expedia</span></div><h2><span data-en="">Where I'd go</span><span data-es="">A dónde iría</span></h2></div>
+        <p><span data-en="">My picks for stays, from the Caribbean to the Greek islands.</span><span data-es="">Mis recomendaciones, desde el Caribe hasta las islas griegas.</span></p>
+      </div>
+      <div class="trips">
+        <a class="trip reveal" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span class="coord">19.79°N 70.69°W</span><h3>Puerto Plata</h3><p><span data-en="">Playa Dorada, Sosúa, Cabarete</span><span data-es="">Playa Dorada, Sosúa, Cabarete</span></p></a>
+        <a class="trip reveal" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span class="coord">18.47°N 66.11°W</span><h3>Puerto Rico</h3><p>Condado, Isla Verde, <span data-en="">Old San Juan</span><span data-es="">Viejo San Juan</span></p></a>
+        <a class="trip reveal" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span class="coord">21.16°N 86.85°W</span><h3>México</h3><p>Riviera Maya, Cancún, CDMX</p></a>
+        <a class="trip reveal" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span class="coord">10.39°N 75.48°W</span><h3>Colombia</h3><p>Cartagena, Medellín</p></a>
+        <a class="trip reveal" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span class="coord">36.46°N 25.38°E</span><h3><span data-en="">Greece</span><span data-es="">Grecia</span></h3><p>Santorini, Mykonos, <span data-en="">Athens</span><span data-es="">Atenas</span></p></a>
+      </div>
+      <div class="cta"><a class="btn primary" href="https://www.expedia.com/shop/mannyxgoat" target="_blank" rel="noopener"><span data-en="">Open my Travel Shop</span><span data-es="">Abrir mi Travel Shop</span></a></div>
+    </div>
+  </section>
+<section id="gear">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label"><span data-en="">What I shoot on · Shop my gear</span><span data-es="">Con qué grabo · Compra mi equipo</span></div><h2><span data-en="">The kit</span><span data-es="">El equipo</span></h2></div>
+        <p><span data-en="">Three DJI cameras, each with a job.</span><span data-es="">Tres cámaras DJI, cada una con su trabajo.</span></p>
+      </div>
+      <div class="gear">
+        <div class="kit"><span class="use"><span data-en="">Talking to camera</span><span data-es="">Hablando a cámara</span></span><h3>DJI Osmo Pocket 3</h3><p><span data-en="">Creator Combo. Vlogs, night walks and every night clip.</span><span data-es="">Creator Combo. Vlogs, caminatas de noche y todos los clips nocturnos.</span></p><a class="shop" href="https://www.amazon.com/dp/B0CG19FGQ5?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span data-en="">Shop on Amazon →</span><span data-es="">Comprar en Amazon →</span></a></div>
+        <div class="kit"><span class="use"><span data-en="">Water and rough days</span><span data-es="">Agua y días duros</span></span><h3>DJI Osmo Action 6</h3><p><span data-en="">On the boat, in the rain, on the road.</span><span data-es="">En el barco, bajo la lluvia, en la carretera.</span></p><a class="shop" href="https://www.amazon.com/dp/B0FNMP8LZX?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span data-en="">Shop on Amazon →</span><span data-es="">Comprar en Amazon →</span></a></div>
+        <div class="kit"><span class="use"><span data-en="">Hands-free POV</span><span data-es="">Punto de vista</span></span><h3>DJI Osmo Nano</h3><p><span data-en="">Clipped on for first-person shots.</span><span data-es="">Enganchada para tomas en primera persona.</span></p><a class="shop" href="https://www.amazon.com/dp/B0DYD56G2Y?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span data-en="">Shop on Amazon →</span><span data-es="">Comprar en Amazon →</span></a></div>
+      </div>
+      <h3 style="margin-top:var(--s5);margin-bottom:var(--s2)"><span data-en="">Shop my gear</span><span data-es="">Compra mi equipo</span></h3>
+      <div class="picks">
+        <a class="pick" href="https://www.awin1.com/cread.php?awinmid=132025&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/132025.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ti pth"><img src="https://www.gillmarine.com/cdn/shop/files/OS34J-BLU56PRODUCTGALLERY1.jpg?v=1772534665&width=600" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain"></span><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>Gill marine gear</b><span class="d"><span data-en="">Sailing jackets, foul-weather gear and boat apparel.</span><span data-es="">Chaquetas, ropa para mal tiempo y ropa para el bote.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=124022&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/124022.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ti pth"><img src="https://cdn.shopify.com/s/files/1/0556/4134/2158/files/Seat_sidetrackXD.png?v=1790688933&width=600" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain"></span><span class="use"><span data-en="">Fishing</span><span data-es="">Pesca</span></span><b>Yak Power</b><span class="d"><span data-en="">Plug-and-play power for kayak lights, chargers and electronics.</span><span data-es="">Energía lista para luces, cargadores y electrónicos del kayak.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a hidden style="display:none" data-paused="shark" class="pick" href="https://www.awin1.com/cread.php?awinmid=129285&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/129285.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="use"><span data-en="">Fishing</span><span data-es="">Pesca</span></span><b>Shark Fishing gear</b><span class="d"><span data-en="">Rods, reels and lures built for every fishing trip.</span><span data-es="">Cañas, carretes y señuelos para cada salida de pesca.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=131247&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/131247.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ti pth"><img src="https://colaboxus.com/wp-content/themes/colabox-black-gold/assets/l2plus-kit-33.png" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover"></span><span class="use"><span data-en="">Home tech</span><span data-es="">Tecnología</span></span><b>COLABOX media player</b><span class="d"><span data-en="">Android TV box that makes your TV setup simple.</span><span data-es="">Caja Android para tu TV, fácil de instalar y usar.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=124170&amp;awinaffid=3158337" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/124170.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ti pth"><img src="https://images.boattrader.com/resize/wp/43/files/nor-tech-42-eleven-cruising.jpg?w=702&ratio=default&format=webp&exact" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover"></span><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>Boat Trader</b><span class="d"><span data-en="">Looking for a boat? New and used boats for sale across the US.</span><span data-es="">¿Buscas bote? Botes nuevos y usados a la venta en todo EE. UU.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a><a class="pick" href="https://www.awin1.com/cread.php?awinmid=97969&amp;awinaffid=3158337&amp;ued=https%3A%2F%2Fwww.redodopower.com%2F" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/97969.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ti pth"><img src="https://cdn.shopify.com/s/files/1/0561/7641/0714/files/200ah-miniW190_3942d8dc-ff33-4fb6-b97b-1beda9d7f42f.jpg?v=1796116317&width=600" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain"></span><span class="use"><span data-en="">Power</span><span data-es="">Energía</span></span><b>Redodo LiFePO4 batteries</b><span class="d"><span data-en="">Lithium power for the boat and camping trips.</span><span data-es="">Energía de litio para el bote y los viajes de camping.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a>
+<a class="pick" href="https://www.awin1.com/cread.php?awinmid=78182&awinaffid=3158337&ued=https%3A%2F%2Fwww.tidewe.com%2Fcollections%2Fheated-series" target="_blank" rel="sponsored noopener"><img class="alogo sm" src="https://ui.awin.com/images/upload/merchant/profile/78182.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ti pth"><img src="https://www.tidewe.com/cdn/shop/files/2_HJ006-VAS-TE.png?v=1753954952&width=720" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain"></span><span class="use"><span data-en="">Cold weather</span><span data-es="">Clima frío</span></span><b>TideWe heated jackets &amp; waders</b><span class="d"><span data-en="">Heated gear and waders for cold days on the boat and the water.</span><span data-es="">Ropa con calefacción y waders para los días fríos en el bote y el agua.</span></span><span class="go"><span data-en="">Shop →</span><span data-es="">Comprar →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B082WNC4NK?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>SanDisk Extreme 256GB microSD</b><span class="d"><span data-en="">Fast card for 4K clips.</span><span data-es="">Tarjeta rápida para 4K.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B0DDL8WGH5?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>DJI Mic Mini</b><span class="d"><span data-en="">Clean voice, no cables.</span><span data-es="">Voz limpia, sin cables.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B07ZPS47VC?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>Ulanzi MT-08 mini tripod</b><span class="d"><span data-en="">Tripod and selfie stick in one.</span><span data-es="">Trípode y selfie stick en uno.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B0DB64GRR1?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Camera</span><span data-es="">Cámara</span></span><b>DJI Extreme Battery Plus</b><span class="d"><span data-en="">Spare power for the Action 6.</span><span data-es="">Batería extra para la Action 6.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B06XD2N14J?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>Earth Pak dry bag</b><span class="d"><span data-en="">Keeps gear dry on the boat.</span><span data-es="">Mantiene todo seco en el bote.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B0F42HLLSC?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>BLUETTI Elite 30 V2</b><span class="d"><span data-en="">Power on the boat and the road.</span><span data-es="">Energía en el bote y en la carretera.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B09NVX1CK3?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Boat &amp; trips</span><span data-es="">Bote y viajes</span></span><b>KastKing polarized sunglasses</b><span class="d"><span data-en="">Cut the glare on the water.</span><span data-es="">Quitan el reflejo del agua.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B0D1537STT?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Fishing</span><span data-es="">Pesca</span></span><b>Ugly Stik GX2 combo</b><span class="d"><span data-en="">Rod and reel that takes a beating.</span><span data-es="">Caña y carrete que aguantan todo.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B0FH78JYC7?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Fishing</span><span data-es="">Pesca</span></span><b>Plano 3700 tackle box</b><span class="d"><span data-en="">Lures organized, ready to go.</span><span data-es="">Señuelos organizados y listos.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B00HVLUR86?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Music</span><span data-es="">Música</span></span><b>Audio-Technica ATH-M50x</b><span class="d"><span data-en="">Studio headphones for mixing.</span><span data-es="">Audífonos de estudio para mezclar.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+        <a class="pick" href="https://www.amazon.com/dp/B0BK25SY9G?tag=mannyxgoat-20" target="_blank" rel="sponsored noopener"><span class="use"><span data-en="">Music</span><span data-es="">Música</span></span><b>Pioneer DJ DDJ-FLX4</b><span class="d"><span data-en="">An easy controller to start mixing.</span><span data-es="">Un controlador fácil para empezar a mezclar.</span></span><span class="go"><span data-en="">Amazon →</span><span data-es="">Amazon →</span></span></a>
+      </div>
+      <p class="disclose"><span data-en="">As an Amazon Associate and affiliate partner I earn from qualifying purchases.</span><span data-es="">Como Asociado de Amazon y socio afiliado, gano con las compras que califican.</span></p>
+    </div>
+  </section>
+<section id="toolkit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label"><span data-en="">Free tools</span><span data-es="">Herramientas gratis</span></div><h2><span data-en="">Boat day toolkit</span><span data-es="">Kit para el día de bote</span></h2></div>
+        <p><span data-en="">The checklist I run before leaving the dock, plus the links I actually use. Your checks save on this device.</span><span data-es="">La lista que reviso antes de salir del muelle y los enlaces que de verdad uso. Lo que marques se guarda en tu teléfono.</span></p>
+      </div>
+      <div class="kit-grid">
+        <div class="check" id="check">
+          <div class="row"><h3><span data-en="">Pre-launch checklist</span><span data-es="">Antes de salir</span></h3><strong id="ckCount">0/11</strong></div>
+          <div class="meter"><i id="ckBar"></i></div>
+          <label><input type="checkbox" data-i="0"><span><span data-en="">Life jackets for everyone on board</span><span data-es="">Chalecos salvavidas para todos</span></span></label><label><input type="checkbox" data-i="1"><span><span data-en="">Throwable cushion / ring</span><span data-es="">Cojín o aro lanzable</span></span></label><label><input type="checkbox" data-i="2"><span><span data-en="">Fire extinguisher charged</span><span data-es="">Extintor cargado</span></span></label><label><input type="checkbox" data-i="3"><span><span data-en="">Horn or whistle</span><span data-es="">Bocina o pito</span></span></label><label><input type="checkbox" data-i="4"><span><span data-en="">Navigation lights working</span><span data-es="">Luces de navegación funcionando</span></span></label><label><input type="checkbox" data-i="5"><span><span data-en="">Bilge pump checked, drain plug IN</span><span data-es="">Bomba de achique revisada, tapón PUESTO</span></span></label><label><input type="checkbox" data-i="6"><span><span data-en="">Fuel full + spare battery charged</span><span data-es="">Tanque lleno + batería extra cargada</span></span></label><label><input type="checkbox" data-i="7"><span><span data-en="">Tides and marine forecast checked</span><span data-es="">Mareas y pronóstico marino revisados</span></span></label><label><input type="checkbox" data-i="8"><span><span data-en="">Float plan sent to someone on land</span><span data-es="">Plan de salida enviado a alguien en tierra</span></span></label><label><input type="checkbox" data-i="9"><span><span data-en="">Fishing license + boater card in the dry bag</span><span data-es="">Licencia de pesca + tarjeta de navegante en la bolsa seca</span></span></label><label><input type="checkbox" data-i="10"><span><span data-en="">Cameras charged, cards empty</span><span data-es="">Cámaras cargadas, tarjetas vacías</span></span></label>
+          <div class="row" style="margin-top:.8rem"><span id="ckMsg" style="color:var(--muted);font-size:.9rem"></span><button type="button" id="ckReset"><span data-en="">Reset</span><span data-es="">Reiniciar</span></button></div>
+        </div>
+        <div class="links">
+          <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8531680" target="_blank" rel="noopener"><span><strong><span data-en="">Tides · Sandy Hook, NJ</span><span data-es="">Mareas · Sandy Hook, NJ</span></strong><small>NOAA Tides &amp; Currents</small></span><span>→</span></a>
+          <a href="https://www.windy.com/40.47/-74.01?40.40,-74.01,10" target="_blank" rel="noopener"><span><strong><span data-en="">Wind &amp; waves map</span><span data-es="">Mapa de viento y olas</span></strong><small>Windy · Raritan Bay</small></span><span>→</span></a>
+          <a href="https://www.boat-ed.com/newjersey/" target="_blank" rel="noopener"><span><strong><span data-en="">NJ boating safety course</span><span data-es="">Curso de seguridad náutica NJ</span></strong><small>Boat Ed · New Jersey</small></span><span>→</span></a>
+          <a href="https://www.youtube.com/@lascosasdedanilo" target="_blank" rel="noopener"><span><strong><span data-en="">Fishing license NY &amp; NJ, step by step</span><span data-es="">Licencia de pesca NY y NJ, paso a paso</span></strong><small><span data-en="">Video by my brother, Las Cosas de Danilo</span><span data-es="">Video de mi hermano, Las Cosas de Danilo</span></small></span><span>→</span></a>
+          <a href="https://www.amazon.com/dp/B06XD2N14J?tag=mannyxgoat-20" target="_blank" rel="noopener"><span><strong><span data-en="">The dry bag I use</span><span data-es="">La bolsa seca que uso</span></strong><small>Earth Pak · Amazon</small></span><span>→</span></a>
+        </div>
+      </div>
+
+      
+      <div class="tide" id="tide">
+        <div class="shop-head"><div><div class="label"><span class="live-dot" aria-hidden="true"></span><span data-en="">Live from NOAA</span><span data-es="">En vivo desde NOAA</span></div>
+        <h3 style="font-size:clamp(1.4rem,3vw,1.9rem);margin-top:.4rem"><span data-en="">Tide chart</span><span data-es="">Gráfica de mareas</span></h3></div>
+        <span class="now" id="tdNow"></span></div>
+        <div class="ctrl">
+          <select id="tdSt" aria-label="Station"><option value="8531680">Sandy Hook, NJ</option><option value="8531592">Keansburg · Raritan Bay, NJ</option><option value="8519483">Bergen Point, NY/NJ</option><option value="8518750">The Battery, NYC</option><option value="8516945">Kings Point, NY</option><option value="8510560">Montauk, NY</option><option value="8534720">Atlantic City, NJ</option><option value="8536110">Cape May, NJ</option></select>
+          <input type="date" id="tdDay" aria-label="Date">
+          <button class="btn" type="button" id="tdToday" style="padding:.5rem 1rem"><span data-en="">Today</span><span data-es="">Hoy</span></button>
+        </div>
+        <div class="fig"><svg id="tdSvg" role="img" aria-label="Predicted tide height over the day"></svg></div>
+        <div class="hl" id="tdHL"></div>
+        <p class="src"><span data-en="">Predicted heights in feet above MLLW, local time. Source: NOAA CO-OPS. Always check conditions before you go out.</span><span data-es="">Alturas previstas en pies sobre MLLW, hora local. Fuente: NOAA CO-OPS. Revisa siempre las condiciones antes de salir.</span></p>
+      </div>
+
+      <div class="poll" id="poll" style="margin-top:var(--s5)">
+        <div class="label"><span data-en="">You decide</span><span data-es="">Tú decides</span></div>
+        <h3 style="font-size:clamp(1.5rem,3vw,2rem);margin-top:.4rem"><span data-en="">What should the next episode be?</span><span data-es="">¿Qué quieres en el próximo episodio?</span></h3>
+        <div class="opts"><button class="opt" type="button" data-v="0"><i class="bar"></i><span><span data-en="">Fixing the '97 boat engine</span><span data-es="">Arreglando el motor del barco del 97</span> <b class="pct"></b></span></button><button class="opt" type="button" data-v="1"><i class="bar"></i><span><span data-en="">Night fishing in Raritan Bay</span><span data-es="">Pesca de noche en Raritan Bay</span> <b class="pct"></b></span></button><button class="opt" type="button" data-v="2"><i class="bar"></i><span><span data-en="">Behind the scenes: nightclub A/V</span><span data-es="">Detrás de cámaras: A/V en discoteca</span> <b class="pct"></b></span></button><button class="opt" type="button" data-v="3"><i class="bar"></i><span><span data-en="">Road trip somewhere new</span><span data-es="">Viaje por carretera a un lugar nuevo</span> <b class="pct"></b></span></button><button class="opt" type="button" data-v="4"><i class="bar"></i><span><span data-en="">Making a beat from zero</span><span data-es="">Haciendo un beat desde cero</span> <b class="pct"></b></span></button></div>
+        <div class="after">
+          <a class="btn primary" href="https://www.youtube.com/@MannyXGoat/videos" target="_blank" rel="noopener"><span data-en="">Make it count: comment on YouTube</span><span data-es="">Que cuente: comenta en YouTube</span></a>
+          <a class="btn" href="https://ig.me/m/mannyxgoat" target="_blank" rel="noopener"><span data-en="">Or DM me the idea</span><span data-es="">O mándame la idea por DM</span></a>
+        </div>
+        <p class="note"><span data-en="">Pick one, then drop it in the comments or my DMs: that's where I count the votes.</span><span data-es="">Escoge una y déjala en los comentarios o por DM: ahí es donde cuento los votos.</span></p>
+      </div>
+    </div>
+  </section>
+<section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label"><span data-en="">Free guide · NJ &amp; NY</span><span data-es="">Guía gratis · NJ y NY</span></div><h2><span data-en="">Fish, boat &amp; camp the right way</span><span data-es="">Pesca, navega y acampa como se debe</span></h2></div>
+        <p><span data-en="">Every rule links to the official page. Rules change, so confirm there before you go.</span><span data-es="">Cada regla lleva a la página oficial. Las reglas cambian: confírmalas ahí antes de salir.</span></p>
+      </div>
+      <div class="tabs" role="tablist"><button type="button" role="tab" data-t="lic" aria-selected="true"><span data-en="">Licenses &amp; rules</span><span data-es="">Licencias y reglas</span></button><button type="button" role="tab" data-t="spots" aria-selected="false"><span data-en="">Where to fish</span><span data-es="">Dónde pescar</span></button><button type="button" role="tab" data-t="camp" aria-selected="false"><span data-en="">Camping</span><span data-es="">Acampar</span></button><button type="button" role="tab" data-t="boat" aria-selected="false"><span data-en="">Boating</span><span data-es="">Botes</span></button><button type="button" role="tab" data-t="first" aria-selected="false"><span data-en="">First trip</span><span data-es="">Primera salida</span></button></div>
+      <div class="panel on" data-p="lic" role="tabpanel"><div class="gcards"><div class="gcard"><span class="st">New Jersey · <span data-en="">Saltwater</span><span data-es="">Agua salada</span></span><h3><span data-en="">Saltwater registry (free)</span><span data-es="">Registro de agua salada (gratis)</span></h3><p><span data-en="">Anglers 16 and older fishing in saltwater must register online with the NJ Saltwater Recreational Registry Program. It is free.</span><span data-es="">Si tienes 16 años o más y pescas en agua salada, tienes que registrarte en línea en el NJ Saltwater Recreational Registry. Es gratis.</span></p><a class="more" href="https://dep.nj.gov/njfw/fishing/marine/saltwater-registry/" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st">New Jersey · <span data-en="">Freshwater</span><span data-es="">Agua dulce</span></span><h3><span data-en="">Fishing licenses &amp; permits</span><span data-es="">Licencias y permisos de pesca</span></h3><p><span data-en="">Freshwater fishing in NJ needs a license. Buy it online or at a license agent.</span><span data-es="">Para pescar en agua dulce en NJ necesitas licencia. Se compra en línea o con un agente autorizado.</span></p><a class="more" href="https://dep.nj.gov/njfw/licenses-and-permits/" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st">New York · <span data-en="">Saltwater</span><span data-es="">Agua salada</span></span><h3><span data-en="">Recreational Marine Fishing Registry</span><span data-es="">Registro de pesca marina recreativa</span></h3><p><span data-en="">Anglers 16 and older fishing in NY Marine &amp; Coastal waters must enroll, online through DECALS or by phone.</span><span data-es="">Si tienes 16 años o más y pescas en aguas marinas y costeras de NY, tienes que inscribirte en línea por DECALS o por teléfono.</span></p><a class="more" href="https://dec.ny.gov/regulatory/permits-licenses/sporting-and-use/sporting/recreational-marine-fishing-registry" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st">New York · <span data-en="">Freshwater</span><span data-es="">Agua dulce</span></span><h3><span data-en="">NY fishing licenses</span><span data-es="">Licencias de pesca de NY</span></h3><p><span data-en="">Freshwater fishing in NY needs a license from DEC.</span><span data-es="">Para pescar en agua dulce en NY necesitas una licencia del DEC.</span></p><a class="more" href="https://dec.ny.gov/regulatory/permits-licenses/sporting-and-use/sporting/fishing-license" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st">New York · <span data-en="">Rules</span><span data-es="">Reglas</span></span><h3><span data-en="">Saltwater size &amp; bag limits</span><span data-es="">Tallas y límites en agua salada</span></h3><p><span data-en="">Sizes, seasons and limits change. Check them before you keep a fish.</span><span data-es="">Las tallas, temporadas y límites cambian. Revísalos antes de quedarte con un pez.</span></p><a class="more" href="https://dec.ny.gov/things-to-do/saltwater-fishing/recreational-fishing-regulations" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st">New Jersey · <span data-en="">Rules</span><span data-es="">Reglas</span></span><h3><span data-en="">NJ marine fishing info</span><span data-es="">Información de pesca marina en NJ</span></h3><p><span data-en="">Registry, licenses and saltwater regulations from NJ Fish &amp; Wildlife.</span><span data-es="">Registro, licencias y reglamentos de agua salada de NJ Fish &amp; Wildlife.</span></p><a class="more" href="https://dep.nj.gov/njfw/fishing/marine/recreational/" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div></div></div><div class="panel" data-p="spots" role="tabpanel"><div class="gcards"><div class="gcard"><span class="st">South Amboy, NJ</span><h3>Raritan Bay Waterfront Park</h3><p><span data-en="">Middlesex County park on the bay, with a beach where people fish from shore. 201 John T. O&#39;Leary Blvd.</span><span data-es="">Parque del condado Middlesex en la bahía, con una playa donde la gente pesca desde la orilla. 201 John T. O&#39;Leary Blvd.</span></p><a class="more" href="https://www.middlesexcountynj.gov/Home/Components/FacilityDirectory/FacilityDirectory/67/36?npage=2" target="_blank" rel="noopener"><span data-en="">County page</span><span data-es="">Página del condado</span> →</a></div><div class="gcard"><span class="st">Sandy Hook, NJ</span><h3><span data-en="">Gateway · Sandy Hook</span><span data-es="">Gateway · Sandy Hook</span></h3><p><span data-en="">No permit needed during regular hours. Fishing from 9 PM to 6 AM needs a Sandy Hook Unit permit, sold only on recreation.gov.</span><span data-es="">No necesitas permiso en horario normal. Para pescar de 9 PM a 6 AM necesitas el permiso de Sandy Hook, que solo se vende en recreation.gov.</span></p><a class="more" href="https://www.nps.gov/gate/planyourvisit/fishing.htm" target="_blank" rel="noopener"><span data-en="">NPS fishing page</span><span data-es="">Página de pesca del NPS</span> →</a></div><div class="gcard"><span class="st">Island Beach, NJ</span><h3>Island Beach State Park</h3><p><span data-en="">Driving a 4x4 on the fishing beaches needs a Mobile Sport Fishing Vehicle permit. Annual: $195 NJ residents, $225 non-residents.</span><span data-es="">Para manejar un 4x4 en las playas de pesca necesitas el permiso Mobile Sport Fishing Vehicle. Anual: $195 residentes de NJ, $225 no residentes.</span></p><a class="more" href="https://dep.nj.gov/parksandforests/islandbeachpermits/" target="_blank" rel="noopener"><span data-en="">Permit page</span><span data-es="">Página del permiso</span> →</a></div></div></div><div class="panel" data-p="camp" role="tabpanel"><div class="gcards"><div class="gcard"><span class="st">Matawan / Old Bridge, NJ</span><h3>Cheesequake State Park</h3><p><span data-en="">Minutes from South Amboy: family campground, trails through salt marsh and woods, and fishing.</span><span data-es="">A minutos de South Amboy: área de camping familiar, senderos por el pantano salado y el bosque, y pesca.</span></p><a class="more" href="https://dep.nj.gov/parksandforests/state-park/cheesequake-state-park/" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st">New Jersey</span><h3><span data-en="">Book a state campsite</span><span data-es="">Reserva un camping estatal</span></h3><p><span data-en="">NJ state park campsites and the Island Beach 4x4 permit are booked on NJ Outdoors.</span><span data-es="">Los campings de los parques estatales y el permiso 4x4 de Island Beach se reservan en NJ Outdoors.</span></p><a class="more" href="https://camping.nj.gov/" target="_blank" rel="noopener">NJ Outdoors →</a></div><div class="gcard"><span class="st"><span data-en="">First camp-out</span><span data-es="">Primera acampada</span></span><h3><span data-en="">My first-night checklist</span><span data-es="">Mi lista para la primera noche</span></h3><ul><li><span data-en="">Tent: practice setting it up at home first</span><span data-es="">Casa de campaña: practica armarla en casa primero</span></li><li><span data-en="">Sleeping bag rated colder than the forecast</span><span data-es="">Saco de dormir para más frío del que dice el pronóstico</span></li><li><span data-en="">Headlamp + spare batteries</span><span data-es="">Linterna de cabeza + baterías extra</span></li><li><span data-en="">Bug spray, first-aid kit, trash bags</span><span data-es="">Repelente, botiquín y bolsas de basura</span></li><li><span data-en="">Water and food for one extra meal</span><span data-es="">Agua y comida para una comida extra</span></li></ul><a class="more" href="https://camping.nj.gov/" target="_blank" rel="noopener"><span data-en="">Find a campsite</span><span data-es="">Buscar camping</span> →</a></div></div></div><div class="panel" data-p="boat" role="tabpanel"><div class="gcards"><div class="gcard"><span class="st">New Jersey</span><h3><span data-en="">Boating safety course</span><span data-es="">Curso de seguridad náutica</span></h3><p><span data-en="">Take the NJ boating safety course before you run a powerboat.</span><span data-es="">Toma el curso de seguridad náutica de NJ antes de manejar un bote de motor.</span></p><a class="more" href="https://www.boat-ed.com/newjersey/" target="_blank" rel="noopener">Boat Ed NJ →</a></div><div class="gcard"><span class="st">New York</span><h3><span data-en="">Brianna&#39;s Law</span><span data-es="">Ley de Brianna</span></h3><p><span data-en="">Since 2025 every operator of a motorized boat in NY needs a boating safety certificate. Keep the original on board.</span><span data-es="">Desde 2025 todo el que maneje un bote de motor en NY necesita el certificado de seguridad náutica. Lleva el original a bordo.</span></p><a class="more" href="https://parks.ny.gov/activities/boating/boating-education" target="_blank" rel="noopener"><span data-en="">Official page</span><span data-es="">Página oficial</span> →</a></div><div class="gcard"><span class="st"><span data-en="">Before you leave</span><span data-es="">Antes de salir</span></span><h3><span data-en="">Tides + checklist</span><span data-es="">Mareas + lista</span></h3><p><span data-en="">Use my live tide chart and the 11-point pre-launch checklist right above.</span><span data-es="">Usa mi gráfica de mareas en vivo y la lista de 11 puntos para antes de salir, que están aquí arriba.</span></p><a class="more" href="/explore#toolkit" target="_blank" rel="noopener"><span data-en="">Go to the toolkit</span><span data-es="">Ir al kit</span> →</a></div></div></div><div class="panel" data-p="first" role="tabpanel"><div class="gcards"><div class="gcard"><span class="st"><span data-en="">Step 1</span><span data-es="">Paso 1</span></span><h3><span data-en="">Paperwork</span><span data-es="">Los papeles</span></h3><p><span data-en="">Register or get your license for where you will fish (see Licenses tab). Save it on your phone.</span><span data-es="">Regístrate o saca la licencia del lugar donde vas a pescar (pestaña Licencias). Guárdala en tu celular.</span></p><a class="more" href="/explore#guide" target="_blank" rel="noopener"><span data-en="">Licenses</span><span data-es="">Licencias</span> →</a></div><div class="gcard"><span class="st"><span data-en="">Step 2</span><span data-es="">Paso 2</span></span><h3><span data-en="">Simple gear</span><span data-es="">Equipo sencillo</span></h3><ul><li><span data-en="">A medium rod-and-reel combo</span><span data-es="">Un combo de caña y carrete mediano</span></li><li><span data-en="">Hooks, sinkers, a few lures</span><span data-es="">Anzuelos, plomos y unos señuelos</span></li><li><span data-en="">Pliers, a towel, a bucket</span><span data-es="">Alicate, una toalla y un cubo</span></li><li><span data-en="">Bait from a local tackle shop</span><span data-es="">Carnada de una tienda de pesca local</span></li></ul><a class="more" href="/explore#gear" target="_blank" rel="noopener"><span data-en="">See my gear</span><span data-es="">Ver mi equipo</span> →</a></div><div class="gcard"><span class="st"><span data-en="">Step 3</span><span data-es="">Paso 3</span></span><h3><span data-en="">Timing</span><span data-es="">El momento</span></h3><p><span data-en="">Fish moving water: the hours around a tide change usually beat slack water. Check the tide chart.</span><span data-es="">Pesca cuando el agua se mueve: las horas alrededor del cambio de marea suelen ser mejores que el agua quieta. Mira la gráfica de mareas.</span></p><a class="more" href="/explore#toolkit" target="_blank" rel="noopener"><span data-en="">Tide chart</span><span data-es="">Gráfica de mareas</span> →</a></div></div></div>
+      <div class="op"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#121212" stroke="#E3120B" stroke-width="2"/><path d="M20 22c-6-4-10-2-12 2 4 0 7 1 10 4M44 22c6-4 10-2 12 2-4 0-7 1-10 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M22 26c0-4 4-7 10-7s10 3 10 7v10c0 8-4 14-10 14s-10-6-10-14z" fill="#f2f2f2"/><path d="M27 33l3 3m0-3l-3 3M34 33l3 3m0-3l-3 3" stroke="#E3120B" stroke-width="2" stroke-linecap="round"/><path d="M29 45h6l-3 5z" fill="#121212"/><path d="M30 50c0 4 2 7 2 7s2-3 2-7" fill="#d9d9d9"/></svg><div><b><span data-en="">X — The Operator says:</span><span data-es="">X — El Operador dice:</span></b><p><span data-en="">Leave the spot cleaner than you found it. Take your line and your trash home.</span><span data-es="">Deja el lugar más limpio de lo que lo encontraste. Llévate tu hilo y tu basura.</span></p></div></div>
+    </div>
+  </section></main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Manny X · Manny Lopez · <a href="mailto:office@taunyx.com">office@taunyx.com</a> · <a href="/privacy"><span data-en="">Privacy</span><span data-es="">Privacidad</span></a> · <a href="/terms"><span data-en="">Terms</span><span data-es="">Términos</span></a></span><span><span data-en="">Shot raw. Told in two languages.</span><span data-es="">Grabado en crudo. Contado en dos idiomas.</span></span></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){
+    root.classList.remove('lang-en','lang-es'); root.classList.add('lang-'+l); root.lang=l;
+    document.getElementById('btn-en').setAttribute('aria-pressed', l==='en');
+    document.getElementById('btn-es').setAttribute('aria-pressed', l==='es');
+    try{ localStorage.setItem('mx-lang', l) }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem('mx-lang') }catch(e){}
+  set(saved || ((navigator.language||'').toLowerCase().indexOf('es')===0 ? 'es' : 'en'));
+  document.getElementById('btn-en').addEventListener('click', function(){ set('en') });
+  document.getElementById('btn-es').addEventListener('click', function(){ set('es') });
+})();
+</script>
+
+
+<nav class="mobile-cta" aria-label="Quick links">
+  <a class="primary" href="https://www.youtube.com/@MannyXGoat?sub_confirmation=1" target="_blank" rel="noopener"><span data-en="">Subscribe</span><span data-es="">Suscríbete</span></a>
+  <a href="https://www.instagram.com/mannyxgoat/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@mannyxgoat" target="_blank" rel="noopener">TikTok</a>
+  <a href="/projects#start">▶ <span data-en="">Watch</span><span data-es="">Ver</span></a>
+</nav>
+<a class="toTop" id="toTop" href="#top" aria-label="Back to top">↑</a>
+<script>
+(function(){
+  // play-on-click YouTube uploads playlist (keeps the page fast)
+  var btn=document.getElementById('playBtn');
+  if(btn) btn.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/videoseries?list=UU4GUV9DTjvA9aK7d8zn-xKw&autoplay=1&rel=0&enablejsapi=1';
+    f.title='Manny X latest YouTube uploads';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen=true;
+    document.getElementById('player').replaceChildren(f);
+  });
+  // countdown to next Tue/Fri 7 PM New York time
+  function nyParts(d){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,weekday:'short'}).formatToParts(d);
+    var o={}; p.forEach(function(x){o[x.type]=x.value}); return o;
+  }
+  function nextDrop(){
+    var now=new Date(), o=nyParts(now);
+    var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+    var secs=(+o.hour%24)*3600+(+o.minute)*60+(+o.second);
+    var best=null;
+    for(var add=0;add<8;add++){
+      var wd=(days+add)%7; if(wd!==2) continue;
+      var diff=add*86400+19*3600-secs; if(diff>0){best={diff:diff,wd:wd};break;}
+    }
+    return best;
+  }
+  var cd=document.getElementById('countdown'), ne=document.getElementById('nextEp');
+  function tick(){
+    var n=nextDrop(); if(!n||!cd) return;
+    var es=document.documentElement.classList.contains('lang-es');
+    var d=Math.floor(n.diff/86400), h=Math.floor(n.diff%86400/3600), m=Math.floor(n.diff%3600/60), s=Math.floor(n.diff%60);
+    var day=n.wd===2?(es?'Martes':'Tuesday'):(es?'Viernes':'Friday');
+    ne.textContent=day+' · 7 PM ET';
+    cd.textContent=(es?'Faltan ':'In ')+(d?d+'d ':'')+h+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';
+  }
+  tick(); setInterval(tick,1000);
+  document.getElementById('btn-en').addEventListener('click',tick);
+  document.getElementById('btn-es').addEventListener('click',tick);
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+    els.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*.9){e.style.transition='none';e.classList.add('in');}else io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+  // back to top
+  var tt=document.getElementById('toTop');
+  addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>900)},{passive:true});
+  // footer year
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+})();
+</script>
+
+<div id="gt-el" aria-hidden="true"></div>
+<script>
+try{
+  // ---- 14 languages: EN/ES hand-written, others via Google Translate ----
+  const sel=document.getElementById('langsel');
+  const cookieLang=(document.cookie.match(/googtrans=\/[a-z-]+\/([A-Za-z-]+)/)||[])[1];
+  const root=document.documentElement;
+  const cur=cookieLang||(root.classList.contains('lang-es')?'es':'en');
+  sel.value=[...sel.options].some(o=>o.value===cur)?cur:'en';
+  function setCookie(v){
+    const host=location.hostname, parts=host.split('.'), base=parts.slice(-2).join('.');
+    const exp=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    [host,'.'+base,''].forEach(d=>{document.cookie='googtrans='+(v||'')+';path=/'+(d?';domain='+d:'')+exp});
+  }
+  sel.addEventListener('change',()=>{
+    const v=sel.value;
+    if(v==='en'||v==='es'){
+      setCookie(''); try{localStorage.setItem('mx-lang',v)}catch(e){}
+      if(cookieLang){location.reload();return;}
+      document.getElementById('btn-'+v).click(); return;
+    }
+    // translate from the English version
+    try{localStorage.setItem('mx-lang','en')}catch(e){}
+    setCookie('/en/'+v); location.reload();
+  });
+  ['en','es'].forEach(l=>document.getElementById('btn-'+l).addEventListener('click',()=>{
+    if(cookieLang){setCookie('');try{localStorage.setItem('mx-lang',l)}catch(e){};location.reload();} else sel.value=l;
+  }));
+  if(cookieLang && cookieLang!=='en' && cookieLang!=='es'){
+    root.classList.remove('lang-es'); root.classList.add('lang-en'); root.lang='en';
+    window.gtInit=function(){ new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gt-el'); };
+    const s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=gtInit'; document.body.appendChild(s);
+  }
+
+  // ---- checklist ----
+  const boxes=[...document.querySelectorAll('#check input')], N=boxes.length;
+  let saved=[]; try{saved=JSON.parse(localStorage.getItem('mx-check')||'[]')}catch(e){}
+  boxes.forEach(b=>{b.checked=saved.includes(+b.dataset.i)});
+  function upd(){
+    const done=boxes.filter(b=>b.checked).length;
+    document.getElementById('ckCount').textContent=done+'/'+N;
+    document.getElementById('ckBar').style.width=(done/N*100)+'%';
+    const es=root.classList.contains('lang-es');
+    document.getElementById('ckMsg').textContent=done===N?(es?'Listo. ¡A navegar!':'All set. Let\'s go!'):'';
+    try{localStorage.setItem('mx-check',JSON.stringify(boxes.filter(b=>b.checked).map(b=>+b.dataset.i)))}catch(e){}
+  }
+  boxes.forEach(b=>b.addEventListener('change',upd));
+  document.getElementById('ckReset')?.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+  if(document.getElementById('ckCount'))upd();
+
+  // ---- poll ----
+    const poll=document.getElementById('poll'), opts=[...poll.querySelectorAll('.opt')];
+  function show(v){
+    const es=root.classList.contains('lang-es');
+    opts.forEach((o,i)=>{o.querySelector('.bar').style.width=i===v?'100%':'0';o.querySelector('.pct').textContent=i===v?(es?'· tu voto ✓':'· your pick ✓'):'';o.classList.toggle('mine',i===v);o.setAttribute('aria-pressed',i===v)});
+    poll.classList.add('voted');
+  }
+  let mv=null; try{mv=localStorage.getItem('mx-poll')}catch(e){}
+  if(mv!==null) show(+mv);
+  opts.forEach(o=>o.addEventListener('click',()=>{const v=+o.dataset.v;try{localStorage.setItem('mx-poll',v)}catch(e){};show(v)}));
+}catch(e){}
+</script>
+
+<script>
+try{
+  // ---- store filter ----
+  const cb=[...document.querySelectorAll('.cats button')], pr=[...document.querySelectorAll('#products .prod')];
+  cb.forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;cb.forEach(x=>x.setAttribute('aria-pressed',x===b));pr.forEach(p=>{p.style.display=(c==='all'||p.dataset.cat===c)?'':'none'})}));
+
+  // ---- live tide chart (NOAA CO-OPS) ----
+  if(document.getElementById('tdSt')){
+  const st=document.getElementById('tdSt'), day=document.getElementById('tdDay'), svg=document.getElementById('tdSvg'), hl=document.getElementById('tdHL'), nowEl=document.getElementById('tdNow');
+  const es=()=>document.documentElement.classList.contains('lang-es');
+  function nyToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p}
+  try{st.value=localStorage.getItem('mx-tide')||st.value}catch(e){}
+  day.value=nyToday();
+  const api=(iv)=>'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=mannyxgoat.com&begin_date='+day.value.replace(/-/g,'')+'&range=24&datum=MLLW&station='+st.value+'&time_zone=lst_ldt&units=english&interval='+iv+'&format=json';
+  const tmin=s=>{const [d,t]=s.split(' ');const [H,M]=t.split(':');return (+H)*60+(+M)+(d>day.value?1440:0)};
+  const fmt=m=>{let H=Math.floor(m/60)%24,M=String(m%60).padStart(2,'0');const ap=H>=12?'PM':'AM';H=H%12||12;return H+':'+M+' '+ap};
+  let seq=0;
+  async function load(){
+    const my=++seq; svg.innerHTML=''; hl.innerHTML='<div><span>NOAA</span><b>'+(es()?'Cargando…':'Loading…')+'</b></div>';
+    try{
+      const [a,b]=await Promise.all([fetch(api('30')).then(r=>r.json()),fetch(api('hilo')).then(r=>r.json())]);
+      if(my!==seq) return;
+      if(!a.predictions) throw new Error((a.error&&a.error.message)||'no data');
+      draw(a.predictions,(b.predictions||[]));
+    }catch(e){ if(my===seq){svg.innerHTML='';hl.innerHTML='<div><span>NOAA</span><b>'+(es()?'Sin datos ahora. Intenta otra estación o fecha.':'No data right now. Try another station or date.')+'</b></div>'} }
+  }
+  function draw(pts,hilo){
+    const W=svg.clientWidth||600,H=svg.clientHeight||260,pl=34,pr2=10,pt=14,pb=26;
+    const xs=pts.map(p=>tmin(p.t)),ys=pts.map(p=>+p.v);
+    const lo=Math.floor(Math.min(...ys,0)),hi=Math.ceil(Math.max(...ys));
+    const X=m=>pl+(m/1440)*(W-pl-pr2),Y=v=>pt+(1-(v-lo)/((hi-lo)||1))*(H-pt-pb);
+    let g='';
+    for(let v=lo;v<=hi;v++){g+='<line x1="'+pl+'" x2="'+(W-pr2)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#262626"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" fill="#8C8C8C" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">'+v+'</text>'}
+    const step=W<520?6:3;
+    for(let h=0;h<=24;h+=step){g+='<text x="'+X(h*60)+'" y="'+(H-6)+'" fill="#8C8C8C" font-size="11" text-anchor="middle" font-family="JetBrains Mono,monospace">'+(h===24?'':fmt(h*60).replace(':00',''))+'</text>'}
+    const d=pts.map((p,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(ys[i]).toFixed(1)).join(' ');
+    g+='<path d="'+d+' L'+X(xs[xs.length-1])+' '+Y(lo)+' L'+X(xs[0])+' '+Y(lo)+'Z" fill="rgba(227,18,11,.16)"/>';
+    g+='<path d="'+d+'" fill="none" stroke="#E3120B" stroke-width="2.5"/>';
+    hilo=hilo.filter(p=>tmin(p.t)<=1440);hilo.forEach(p=>{const m=tmin(p.t),v=+p.v;g+='<circle cx="'+X(m)+'" cy="'+Y(v)+'" r="4" fill="#fff"/>'});
+    if(day.value===nyToday()){
+      const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);
+      const m=(+o.hour%24)*60+(+o.minute); g+='<line x1="'+X(m)+'" x2="'+X(m)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#fff" stroke-dasharray="3 4"/>';
+      let k=0;for(let i=0;i<xs.length;i++){if(xs[i]<=m)k=i}
+      const rising=(ys[Math.min(k+1,ys.length-1)]>ys[k]);
+      nowEl.textContent=(es()?'Ahora: ':'Now: ')+ys[k].toFixed(1)+' ft · '+(rising?(es()?'subiendo':'rising'):(es()?'bajando':'falling'));
+    } else nowEl.textContent='';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=g;
+    hl.innerHTML=hilo.map(p=>'<div><span>'+(p.type==='H'?(es()?'Pleamar':'High'):(es()?'Bajamar':'Low'))+'</span><b>'+fmt(tmin(p.t))+'</b><span>'+(+p.v).toFixed(1)+' ft</span></div>').join('');
+    window.__tide={pts,hilo};
+  }
+  st.addEventListener('change',()=>{try{localStorage.setItem('mx-tide',st.value)}catch(e){};load()});
+  day.addEventListener('change',load);
+  document.getElementById('tdToday').addEventListener('click',()=>{day.value=nyToday();load()});
+  const ro=new ResizeObserver(()=>{if(window.__tide)draw(window.__tide.pts,window.__tide.hilo)}); ro.observe(svg);
+  document.getElementById('langsel').addEventListener('change',()=>{if(window.__tide)setTimeout(()=>draw(window.__tide.pts,window.__tide.hilo),50)});
+  load();
+  }
+}catch(e){}
+</script>
+
+<script>
+try{
+  const tb=[...document.querySelectorAll('#guide .tabs button')], ps=[...document.querySelectorAll('#guide .panel')];
+  tb.forEach(t=>t.addEventListener('click',()=>{tb.forEach(x=>x.setAttribute('aria-selected',x===t));ps.forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t))}));
+  const ab=[...document.querySelectorAll('#adventures .adv button')];
+  ab.forEach(x=>x.addEventListener('click',()=>{x.setAttribute('aria-pressed',x.getAttribute('aria-pressed')!=='true')}));
+}catch(e){}
+</script>
+
+<script>
+try{
+  const tr=document.getElementById('ptrack'); if(tr){
+  const sl=[...tr.children], dots=document.getElementById('pDots'); let i=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches, t;
+  sl.forEach((s,k)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Slide '+(k+1));d.addEventListener('click',()=>go(k,true));dots.appendChild(d)});
+  const ds=[...dots.children];
+  function mark(){ds.forEach((d,k)=>d.setAttribute('aria-current',k===i))}
+  function go(k,user){i=(k+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:'smooth'});mark();if(user)restart()}
+  function restart(){clearInterval(t);if(!paused)t=setInterval(()=>go(i+1),6000)}
+  document.getElementById('pPrev').addEventListener('click',()=>go(i-1,true));
+  document.getElementById('pNext').addEventListener('click',()=>go(i+1,true));
+  const pb=document.getElementById('pPause');
+  function pbLabel(){pb.textContent=paused?'▶':'❚❚';pb.setAttribute('aria-label',paused?'Play':'Pause')}
+  pb.addEventListener('click',()=>{paused=!paused;pbLabel();restart()});
+  tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==i){i=k;mark()}},{passive:true});
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1,true);if(e.key==='ArrowLeft')go(i-1,true)});
+  tr.tabIndex=0; mark(); pbLabel(); restart();
+  }
+}catch(e){}
+</script>
+
+<script>
+try{
+  const el=document.getElementById('shopCd'); if(el){
+  const T=Date.parse('2027-02-07T05:00:00Z');
+  const f=()=>{const d=T-Date.now(); const es=document.documentElement.classList.contains('lang-es');
+    if(d<=0){el.textContent=es?'¡Abierta!':'Open now!';return}
+    const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);
+    el.textContent=(es?'Faltan ':'In ')+D+'d '+H+'h '+M+'m'}; f(); setInterval(f,30000);}
+}catch(e){}
+</script>
+<script>(function(){var API='https://mannyx-votes.pages.dev',box=document.querySelector('.vote');if(!box)return;var mine=null;try{mine=localStorage.getItem('mx-vote-next-episode')}catch(e){}
+function show(c){var t=0,k;for(k in c)t+=c[k];box.classList.add('voted');box.querySelectorAll('.vopt').forEach(function(b){var o=b.dataset.opt,n=c[o]||0,p=t?Math.round(n*100/t):0;b.querySelector('.vbar i').style.width=p+'%';b.querySelector('.vp').textContent=p+'%';b.classList.toggle('mine',o===mine);});}
+if(mine){fetch(API+'/results').then(function(r){return r.json()}).then(function(d){show(d.counts)}).catch(function(){});}
+box.querySelectorAll('.vopt').forEach(function(b){b.addEventListener('click',function(){if(mine)return;mine=b.dataset.opt;try{localStorage.setItem('mx-vote-next-episode',mine)}catch(e){}
+fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option:mine})}).then(function(r){return r.json()}).then(function(d){show(d.counts)}).catch(function(){box.querySelector('.vmsg').textContent='Error. Try again later.';});});});})();</script>
+<script>document.querySelectorAll('.nlf').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){f.querySelector('.nlok').hidden=false;f.querySelector('input').value='';}).catch(function(){f.submit();});});});</script>
+<script>(function(){document.querySelectorAll('.pcount[data-open]').forEach(function(p){var d=Math.ceil((new Date(p.dataset.open+'T00:00:00-05:00')-new Date())/864e5);var e=p.querySelector('.cde'),s=p.querySelector('.cds');if(!e)return;e.textContent=d>0?d+' days to go':'open now';s.textContent=d>0?'faltan '+d+' días':'¡abierta!';});})();</script>
+<script>(function(){var b=document.querySelector('.nv-burger'),d=document.getElementById('nv-drawer');if(!b||!d)return;
+function set(o){b.setAttribute('aria-expanded',o);d.hidden=!o;document.documentElement.classList.toggle('nv-open',o);}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+d.addEventListener('click',function(e){var a=e.target.closest('a');if(a)set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+d.querySelectorAll('.nv-caret').forEach(function(c){c.addEventListener('click',function(){var u=document.getElementById(c.getAttribute('aria-controls'));var o=c.getAttribute('aria-expanded')!=='true';c.setAttribute('aria-expanded',o);u.classList.toggle('open',o);});});
+})();</script>
+<script>(function(){try{
+var m=document.cookie.match(/googtrans=\/[a-z-]+\/([A-Za-z-]+)/),l=m&&m[1];if(!l||l==='en'||l==='es')return;
+var D={pt:['Início','Assistir','Projetos','Explorar','Loja'],fr:['Accueil','Regarder','Projets','Explorer','Boutique'],it:['Home','Guarda','Progetti','Esplora','Negozio'],de:['Start','Ansehen','Projekte','Entdecken','Shop'],'zh-CN':['首页','观看','项目','探索','商店'],ja:['ホーム','視聴','プロジェクト','探索','ショップ'],ko:['홈','시청','프로젝트','탐색','숍'],hi:['होम','देखें','प्रोजेक्ट्स','खोजें','शॉप'],ar:['الرئيسية','شاهد','المشاريع','استكشف','المتجر'],tr:['Ana Sayfa','İzle','Projeler','Keşfet','Mağaza'],ru:['Главная','Смотреть','Проекты','Обзор','Магазин'],id:['Beranda','Tonton','Proyek','Jelajahi','Toko']}[l];
+var K=['Home','Watch','Projects','Explore','Shop'];
+if(D)document.querySelectorAll('span[data-en]').forEach(function(s){var i=K.indexOf(s.textContent.trim());if(i>-1){s.textContent=D[i];s.classList.add('notranslate');s.setAttribute('translate','no')}});
+var B=/(Manny X|MannyXGoat|@mannyxgoat|X Crew|RAZKOR|WOLFKOR|OHMKOR|KORZENTRA|Sea Ray)/;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return B.test(n.nodeValue)&&p&&!/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)&&!p.closest('.notranslate')?1:2}}),a=[],n;
+while(n=w.nextNode())a.push(n);
+a.forEach(function(t){var f=document.createDocumentFragment(),P=t.nodeValue.split(B);for(var i=1;i<P.length;i+=2){var m1=P[i-1].match(/\s+$/),m2=(P[i+1]||'').match(/^\s+/);if(m1){P[i-1]=P[i-1].slice(0,-m1[0].length);P[i]=m1[0]+P[i]}if(m2){P[i+1]=P[i+1].slice(m2[0].length);P[i]=P[i]+m2[0]}}P.forEach(function(x,i){if(!x)return;if(i%2){var s=document.createElement('span');s.className='notranslate';s.setAttribute('translate','no');s.textContent=x;f.appendChild(s)}else f.appendChild(document.createTextNode(x))});t.parentNode.replaceChild(f,t)});
+}catch(e){}})();</script>
+</body><!-- build r22b-20261204 -->
+</html>

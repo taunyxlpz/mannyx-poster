@@ -734,7 +734,7 @@ nav.nv .nv-sub a,.nv-drawer .nv-sub a{display:block!important}
 .hub .go{margin-top:auto;color:var(--reef);font-weight:700}
 @media (max-width:900px){.hub{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.hub{grid-template-columns:1fr}}
-.phead{padding:clamp(40px,7vw,80px) 0 10px}
+.phead{padding-top:clamp(40px,7vw,80px);padding-bottom:10px}
 .phead h1{font:900 clamp(2.2rem,6vw,4rem)/1 var(--display);margin:.4rem 0 .6rem}
 .phead p{max-width:62ch;color:#cfcfcf}
 .crumbs{font-size:.85rem;color:#9a9a9a}.crumbs a{color:#cfcfcf}
@@ -794,7 +794,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a,button')
 })();
 </script>
 <style>#mx-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:720px;margin:0 auto;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(13,13,13,.96);color:var(--fg);font:500 .88rem/1.45 var(--body);box-shadow:0 18px 40px rgba(0,0,0,.6)}#mx-cc p{margin:0;flex:1 1 320px}#mx-cc a{color:var(--reef)}#mx-cc div{display:flex;gap:.5rem}#mx-cc button{min-height:40px;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);background:#0d0d0d;color:#fff;font:700 .85rem var(--body);cursor:pointer}#mx-cc button.ok{background:var(--brand);border-color:var(--brand)}@media(max-width:860px){#mx-cc{bottom:86px}}.mx-cc-link{color:inherit}</style>
-</head>
+<style id="mx-fix-1210">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}} @media (max-width:900px){body{padding-bottom:88px}}</style><noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript></head>
 <body>
 
 <header>
@@ -887,7 +887,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a,button')
     var secs=(+o.hour%24)*3600+(+o.minute)*60+(+o.second);
     var best=null;
     for(var add=0;add<8;add++){
-      var wd=(days+add)%7; if(wd!==2&&wd!==5) continue;
+      var wd=(days+add)%7; if(wd!==2) continue;
       var diff=add*86400+19*3600-secs; if(diff>0){best={diff:diff,wd:wd};break;}
     }
     return best;

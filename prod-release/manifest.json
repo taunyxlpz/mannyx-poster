@@ -4,7 +4,7 @@
    "name": "404.html",
    "type": "text/html",
    "path": "/404",
-   "bytes": 104759
+   "bytes": 105137
   },
   {
    "name": "OFL-JetBrainsMono.txt",
@@ -28,7 +28,7 @@
    "name": "auction-car.html",
    "type": "text/html",
    "path": "/auction-car",
-   "bytes": 108931
+   "bytes": 109309
   },
   {
    "name": "band.webp",
@@ -40,19 +40,19 @@
    "name": "brands.html",
    "type": "text/html",
    "path": "/brands",
-   "bytes": 110223
+   "bytes": 110603
   },
   {
    "name": "crew.html",
    "type": "text/html",
    "path": "/crew",
-   "bytes": 111110
+   "bytes": 111488
   },
   {
    "name": "episodes.html",
    "type": "text/html",
    "path": "/episodes",
-   "bytes": 112941
+   "bytes": 113311
   },
   {
    "name": "icon.png",
@@ -64,7 +64,7 @@
    "name": "index.html",
    "type": "text/html",
    "path": "/",
-   "bytes": 193756
+   "bytes": 193455
   },
   {
    "name": "jetbrains-mono-cyrillic-ext-wght-normal.woff2",
@@ -190,13 +190,13 @@
    "name": "privacy.html",
    "type": "text/html",
    "path": "/privacy",
-   "bytes": 111160
+   "bytes": 111538
   },
   {
    "name": "projects.html",
    "type": "text/html",
    "path": "/projects",
-   "bytes": 117089
+   "bytes": 117460
   },
   {
    "name": "robots.txt",
@@ -238,13 +238,13 @@
    "name": "sea-ray.html",
    "type": "text/html",
    "path": "/sea-ray",
-   "bytes": 116717
+   "bytes": 117095
   },
   {
    "name": "shop.html",
    "type": "text/html",
    "path": "/shop",
-   "bytes": 152226
+   "bytes": 152597
   },
   {
    "name": "sitemap.xml",
@@ -328,13 +328,13 @@
    "name": "terms.html",
    "type": "text/html",
    "path": "/terms",
-   "bytes": 108276
+   "bytes": 108654
   },
   {
    "name": "watch.html",
    "type": "text/html",
    "path": "/watch",
-   "bytes": 118545
+   "bytes": 118602
   }
  ]
 }

@@ -37,6 +37,48 @@
    "bytes": 109630
   },
   {
+   "name": "awin-124022.jpg",
+   "type": "image/jpeg",
+   "path": "/awin-124022.jpg",
+   "bytes": 2200
+  },
+  {
+   "name": "awin-124170.png",
+   "type": "image/png",
+   "path": "/awin-124170.png",
+   "bytes": 4206
+  },
+  {
+   "name": "awin-129285.png",
+   "type": "image/png",
+   "path": "/awin-129285.png",
+   "bytes": 60681
+  },
+  {
+   "name": "awin-131247.png",
+   "type": "image/png",
+   "path": "/awin-131247.png",
+   "bytes": 6041
+  },
+  {
+   "name": "awin-132025.png",
+   "type": "image/png",
+   "path": "/awin-132025.png",
+   "bytes": 7188
+  },
+  {
+   "name": "awin-78182.jpg",
+   "type": "image/jpeg",
+   "path": "/awin-78182.jpg",
+   "bytes": 3549
+  },
+  {
+   "name": "awin-97969.png",
+   "type": "image/png",
+   "path": "/awin-97969.png",
+   "bytes": 7805
+  },
+  {
    "name": "band.webp",
    "type": "image/webp",
    "path": "/band.webp",
@@ -64,7 +106,7 @@
    "name": "explore.html",
    "type": "text/html",
    "path": "/explore",
-   "bytes": 143857
+   "bytes": 143542
   },
   {
    "name": "icon.png",
@@ -76,7 +118,7 @@
    "name": "index.html",
    "type": "text/html",
    "path": "/",
-   "bytes": 136925
+   "bytes": 136745
   },
   {
    "name": "jetbrains-mono-cyrillic-ext-wght-normal.woff2",
@@ -376,7 +418,7 @@
    "name": "work-with-me.html",
    "type": "text/html",
    "path": "/work-with-me",
-   "bytes": 125668
+   "bytes": 125038
   }
  ]
 }
